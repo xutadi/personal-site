@@ -35,16 +35,30 @@
   }
 
   const guide = document.querySelector('#guide');
+  const guideTapCue = guide?.querySelector('.desk-tap-cue');
   const dialogue = document.querySelector('[data-dialogue]');
   const dots = [...document.querySelectorAll('[data-line]')];
+
+  function restartGuideTapCue() {
+    if (!guideTapCue) return;
+    guide.setAttribute('data-tap-cue', '');
+    for (const animation of guideTapCue.getAnimations?.({ subtree: true }) ?? []) {
+      animation.currentTime = 0;
+    }
+  }
 
   if (guide && dialogue) {
     const fallbackLines = [
       dialogue.textContent.trim(),
-      '桌上的物件都可以挪动。想放回去，点一下「复位桌面」。',
+      '往下翻，看看我的独立开发项目。',
       '打开作品集，还能看到我的自媒体和小说创作记录。',
     ];
     const lines = fallbackLines.map((line, index) => content.dialogue?.[index] || line);
+    guide.setAttribute('data-tap-cue', '');
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) restartGuideTapCue();
+    });
+
     let currentLine = 0;
     let lineMotion;
 
@@ -65,7 +79,10 @@
       }
     }
 
-    guide.addEventListener('click', () => showLine((currentLine + 1) % lines.length));
+    guide.addEventListener('click', () => {
+      guide.removeAttribute('data-tap-cue');
+      showLine((currentLine + 1) % lines.length);
+    });
     for (const dot of dots) {
       dot.addEventListener('click', () => showLine(Number(dot.dataset.line)));
     }
@@ -205,6 +222,7 @@
       position.y = position.py / bounds.height;
       object.style.setProperty('--drag-x', `${position.px}px`);
       object.style.setProperty('--drag-y', `${position.py}px`);
+      if (object === guide) stage.toggleAttribute('data-guide-moved', position.px !== 0 || position.py !== 0);
     }
 
     function restoreObject(object) {
@@ -212,6 +230,7 @@
       object.style.removeProperty('--drag-x');
       object.style.removeProperty('--drag-y');
       object.style.removeProperty('--drag-layer');
+      if (object === guide) stage.removeAttribute('data-guide-moved');
     }
 
     function finishDrag(event) {
@@ -227,6 +246,7 @@
       finishDrag();
       for (const object of objects) restoreObject(object);
       dragLayer = 0;
+      restartGuideTapCue();
       if (status) status.textContent = '桌面已复位。';
     }
 

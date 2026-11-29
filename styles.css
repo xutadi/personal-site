@@ -250,10 +250,21 @@ img { display: block; max-inline-size: 100%; }
   isolation: isolate;
 }
 .desk-stage {
+  --art-top: 0px;
+  --art-height: min(max(680px, 100svh), 1220px);
+  --guide-left: 29.1cqw;
+  --guide-top: calc(var(--art-height) * .245);
+  --guide-width: 12.4cqw;
+  --guide-height: calc(var(--art-height) * .17);
+  /* The square illustration is centered horizontally and rests on the bottom of the button. */
+  --guide-size: min(var(--guide-width), var(--guide-height));
+  --guide-face-x: calc(var(--guide-left) + var(--guide-width) / 2 + var(--guide-size) * .265);
+  --guide-face-y: calc(var(--art-top) + var(--guide-top) + var(--guide-height) - var(--guide-size) * .44);
   position: relative;
+  container-type: inline-size;
   max-width: var(--site-width);
   margin-inline: auto;
-  height: min(max(680px, 100svh), 1220px);
+  height: var(--art-height);
   overflow: hidden;
 }
 .desk-intro {
@@ -302,7 +313,7 @@ img { display: block; max-inline-size: 100%; }
   transform: translate(var(--drag-x, 0px), var(--drag-y, 0px));
 }
 .desk-object[data-dragging] { cursor: grabbing; }
-.desk-stage:has(#guide[data-dragging], #guide[style*="--drag-layer"]) .desk-tail { visibility: hidden; }
+.desk-stage[data-guide-moved] .desk-tail { display: none; }
 .desk-object-picture {
   display: block;
   position: absolute;
@@ -363,35 +374,42 @@ img { display: block; max-inline-size: 100%; }
 }
 
 .desk-dialogue {
+  --dialogue-left: 47.3cqw;
+  --face-offset: calc(var(--guide-face-y) - var(--art-height) * .22);
+  --tail-join: 3.15rem;
+  --tail-half-height: .725rem;
+  --tail-inner-tip: -3px;
+  --dialogue-border: 2px;
   position: absolute;
   z-index: 5;
-  left: 47.3%;
-  top: 22%;
+  left: var(--dialogue-left);
+  top: calc(var(--guide-face-y) - var(--face-offset));
   width: 40.55%;
   min-height: 12.6%;
   padding: clamp(.8rem, 1.8vw, 1.65rem) clamp(1rem, 3vw, 3.25rem) clamp(.65rem, 1.1vw, 1rem);
-  border: 2px solid var(--strong);
+  border: var(--dialogue-border) solid var(--strong);
   border-radius: 3% 6% 4% 5% / 25% 27% 23% 28%;
   background: var(--paper-grain), #f9fcfe;
   font: 700 clamp(1.22rem, 2.18vw, 2.4rem)/1.35 var(--display);
 }
 .desk-tail {
   position: absolute;
-  width: 19%;
-  height: 28%;
-  top: 56%;
-  right: calc(100% - 2px);
-  clip-path: polygon(100% 0, 0 100%, 100% 73%);
+  width: calc(var(--dialogue-left) - var(--guide-face-x) - 5px);
+  height: calc(var(--face-offset) - var(--tail-join) + 2 * var(--tail-half-height));
+  top: calc(var(--tail-join) - var(--tail-half-height) - var(--dialogue-border));
+  right: 100%;
+  pointer-events: none;
+  clip-path: polygon(100% 0, 0 calc(100% - var(--tail-half-height)), 100% calc(2 * var(--tail-half-height)));
   background: var(--strong);
 }
 .desk-tail::after {
   content: "";
   position: absolute;
-  inset: 2px 0 2px 7px;
-  clip-path: polygon(100% 0, 0 100%, 100% 70%);
+  inset: 2px 0 2px 5px;
+  clip-path: polygon(100% 0, 0 calc(100% - var(--tail-half-height) + var(--tail-inner-tip)), 100% calc(2 * var(--tail-half-height) - 4px));
   background: #f9fcfe;
 }
-.dialogue-dots { display: flex; align-items: center; margin-top: .23em; }
+.dialogue-dots { display: flex; align-items: center; margin-top: .25em; }
 .dialogue-dots button {
   position: relative;
   display: grid;
@@ -514,6 +532,10 @@ img { display: block; max-inline-size: 100%; }
   .desk-stage {
     --art-top: clamp(12rem, 34vw, 14rem);
     --art-height: clamp(min(90vw, 455px), 45svh, 455px);
+    --guide-left: 10cqw;
+    --guide-top: 0px;
+    --guide-width: 30cqw;
+    --guide-height: calc(var(--art-height) * .28);
     height: max(615px, 100svh, calc(var(--art-top) + var(--art-height) + 4.5rem));
     min-width: 0;
   }
@@ -525,25 +547,26 @@ img { display: block; max-inline-size: 100%; }
     height: var(--art-height);
   }
   .desk-dialogue {
-    top: clamp(10.6rem, 29svh, 15.25rem);
-    left: 44%;
+    --dialogue-left: 44cqw;
+    --face-offset: 2.1rem;
+    --tail-join: var(--face-offset);
+    --tail-half-height: .575rem;
+    --tail-inner-tip: 2px;
+    --dialogue-border: 1.5px;
     width: 51%;
     min-height: 0;
-    border-width: 1.5px;
     border-radius: 12% 13% 10% 14% / 25% 24% 23% 26%;
     padding: .67rem .72rem .45rem;
     font-size: clamp(.94rem, 3.65vw, 1.25rem);
     line-height: 1.35;
   }
-  .desk-tail { width: 13%; height: 24%; top: 48%; }
-  .dialogue-dots { margin-top: .15em; margin-left: -.12rem; }
   .dialogue-dots button { width: 1.42rem; height: 1.45rem; }
   .dialogue-dots button::before { width: .52rem; height: .52rem; }
   .desk-controls { inset-inline: 1rem; bottom: max(1.3rem, calc(100% - var(--art-top) - var(--art-height) - 6.5rem)); }
   .reset-desk { min-height: 2.65rem; }
 }
 @media (max-width: 375px) {
-  .desk-dialogue { left: 45.3%; width: 50.2%; }
+  .desk-dialogue { --dialogue-left: 45.3cqw; --face-offset: 2.8rem; width: 50.2%; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

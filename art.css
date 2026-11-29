@@ -53,11 +53,62 @@
 }
 
 .desk-object--guide {
-  --x: 29.1%;
-  --y: 24.5%;
-  --w: 12.4%;
-  --h: 17%;
   --sprite-shape: polygon(14% 37%, 5% 2%, 91% 2%, 89% 30%, 85% 36%, 95% 80%, 84% 100%, 17% 100%, 3% 76%);
+}
+
+.desk-artboard .desk-object--guide {
+  --x: var(--guide-left);
+  --y: var(--guide-top);
+  --w: var(--guide-width);
+  --h: var(--guide-height);
+}
+
+.desk-tap-cue {
+  --tap-size: clamp(1.7rem, calc(var(--guide-size) * .29), 3rem);
+  /* The fingertip lands on the lower-right edge of the guide's face. */
+  --tap-tip-x: .162;
+  --tap-tip-y: .185;
+  display: none;
+  position: absolute;
+  left: calc(50% + var(--guide-size) * .225 - var(--tap-size) * var(--tap-tip-x));
+  bottom: calc(var(--guide-size) * .345 - var(--tap-size) * (1 - var(--tap-tip-y)));
+  width: var(--tap-size);
+  aspect-ratio: 1;
+  background: url("./assets/guide-tap.png") center / contain no-repeat;
+  opacity: .58;
+  pointer-events: none;
+}
+
+.desk-stage:not([data-desk-loading]) #guide[data-tap-cue]:not([data-dragging]) .desk-tap-cue {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desk-tap-cue { animation: desk-tap 4.8s ease-in-out 1.35s infinite both; }
+
+  .desk-tap-cue::after {
+    content: "";
+    position: absolute;
+    top: calc(100% * var(--tap-tip-y));
+    left: calc(100% * var(--tap-tip-x));
+    width: 48%;
+    aspect-ratio: 1;
+    border: 1px solid #5578d2;
+    border-radius: 50%;
+    animation: desk-tap-ripple 4.8s ease-out 1.35s infinite both;
+  }
+
+  @keyframes desk-tap {
+    0% { opacity: 0; transform: translate(3px, 3px); }
+    24%, 38% { opacity: .58; transform: translate(0, 0); }
+    56%, 100% { opacity: 0; transform: translate(3px, 3px); }
+  }
+
+  @keyframes desk-tap-ripple {
+    0%, 23% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
+    26% { opacity: .75; }
+    44%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+  }
 }
 
 .desk-artboard {
@@ -102,13 +153,19 @@
   transition: opacity 250ms ease-out, transform 250ms ease-out;
 }
 
+.desk-drag-cue-arrow {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -.14em;
+}
+
 .desk-stage[data-drag-cue] .desk-drag-cue {
   opacity: 1;
   transform: rotate(-8deg);
 }
 
 @media (max-width: 760px) {
-  .desk-object--guide       { --x: 10%; --y: 0%; --w: 30%; --h: 28%; }
   .desk-object--book-top    { --x: 7.8%; --y: 22.5%; --w: 47%; --h: 15%; }
   .desk-object--book-lower  { --x: 7%; --y: 26%; --w: 53%; --h: 15%; }
   .desk-object--manuscripts { --x: 2%; --y: 31%; --w: 60%; --h: 23%; }
@@ -132,8 +189,5 @@
     transform: rotate(-8deg) translateY(3px);
   }
 
-  .desk-drag-cue span {
-    display: inline-block;
-    transform: rotate(-22deg);
-  }
+  .desk-drag-cue-arrow { transform: rotate(-22deg); }
 }

@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#fcfdfe">
   <meta name="description" content="徐塔迪，写小说的工程师。这里收录我的独立开发项目、自媒体内容和小说创作记录。">
   <title>徐塔迪｜写小说的工程师</title>
-  <link rel="stylesheet" href="./styles.css?v=12">
+  <link rel="stylesheet" href="./styles.css?v=14">
   <link rel="stylesheet" href="./desk-sprites.css?v=2">
-  <link rel="stylesheet" href="./art.css?v=6">
+  <link rel="stylesheet" href="./art.css?v=9">
   <link rel="stylesheet" href="./sections.css?v=29">
-  <link rel="stylesheet" href="./paper-ui.css?v=10">
-  <script src="./content.js?v=14" defer></script>
-  <script src="./site.js?v=23" defer></script>
+  <link rel="stylesheet" href="./paper-ui.css?v=11">
+  <script src="./content.js?v=15" defer></script>
+  <script src="./site.js?v=27" defer></script>
   <script src="./lettering.js?v=6" defer></script>
   <script>
     if ((!location.hash || location.hash === '#top')
@@ -130,16 +130,22 @@
           </button>
           <button class="desk-object desk-object--coffee" data-drag type="button" aria-label="移动咖啡杯" aria-describedby="desk-help">
             <span class="desk-object-picture"><img src="./assets/desk-coffee.png" alt="" draggable="false" decoding="async"></span>
-            <span class="desk-drag-cue" aria-hidden="true">拖一拖试试 <span>↘</span></span>
+            <span class="desk-drag-cue" aria-hidden="true">拖一拖试试
+              <svg class="desk-drag-cue-arrow" viewBox="0 0 21 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.2 2.7C8.3 2.6 10.2 9.5 18 12.8M12.6 14.2q2.8-.2 5.4-1.4-.3-2.6-1.1-5" stroke-width="1.7"/>
+                <path d="M3.7 4.4q2.6.6 4.5 2.8" stroke-width=".65" opacity=".45"/>
+              </svg>
+            </span>
           </button>
           <button id="guide" class="desk-object desk-object--guide" data-drag type="button" aria-label="小向导，点按切换对话" aria-describedby="desk-help">
             <span class="desk-object-picture"><img src="./assets/guide.png" alt="" draggable="false"></span>
+            <span class="desk-tap-cue" aria-hidden="true"></span>
           </button>
         </div>
 
         <div class="desk-dialogue" aria-label="小向导的话">
           <span class="desk-tail" aria-hidden="true"></span>
-          <p data-dialogue aria-live="polite">往下翻，看看我的独立开发项目。</p>
+          <p data-dialogue aria-live="polite">桌上的物件都可以挪动。想放回去，点一下「复位桌面」。</p>
           <div class="dialogue-dots" role="group" aria-label="选择向导的话">
             <button type="button" data-line="0" aria-label="第 1 句" aria-pressed="true"></button>
             <button type="button" data-line="1" aria-label="第 2 句" aria-pressed="false"></button>

@@ -131,8 +131,9 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   body .nav-tab--contact { --button-illustration: url("./assets/paper-ui/mobile-contact.svg"); --tab-trim: 18px; }
 
   body[data-menu-open] .desk-dialogue {
-    top: max(clamp(10.6rem, 29svh, 15.25rem), 15.7rem);
+    top: max(calc(var(--guide-face-y) - var(--face-offset)), 15.7rem);
   }
+  body[data-menu-open] .desk-tail { display: none; }
   body .reset-desk { padding-inline: 2em .78em; }
 }
 @media (max-width: 340px) {
