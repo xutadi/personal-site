@@ -1,0 +1,139 @@
+/* Overlapping objects have their own finished artwork, including previously hidden areas. */
+.desk-object--binder {
+  --x: 1%;
+  --y: 54.75%;
+  --w: 51.4%;
+  --h: 30.8%;
+  --sprite-shape: polygon(1% 58%, 66% 5%, 74% 3%, 98% 15%, 100% 40%, 94% 57%, 42% 100%, 36% 100%, 1% 80%);
+}
+
+.desk-object--manuscripts {
+  --x: .65%;
+  --y: 43.9%;
+  --w: 50.45%;
+  --h: 29.4%;
+  --sprite-shape: polygon(0 37%, 5% 28%, 6% 18%, 12% 11%, 32% 4%, 37% 0, 43% 2%, 78% 20%, 96% 20%, 100% 57%, 98% 71%, 62% 97%, 47% 100%, 37% 100%, 6% 85%, 0 73%);
+}
+
+.desk-object--book-lower {
+  --x: 14.1%;
+  --y: 39.6%;
+  --w: 33.25%;
+  --h: 14.65%;
+  --sprite-shape: polygon(0 23%, 46% 0, 100% 26%, 100% 66%, 47% 100%, 7% 74%, 0 56%);
+}
+
+.desk-object--note-cyan {
+  --x: 50.7%;
+  --y: 49.12%;
+  --w: 13.2%;
+  --h: 12.9%;
+  --image-left: -41.304%;
+  --image-top: -27.976%;
+  --image-width: 185.507%;
+  --image-height: 152.381%;
+  --sprite-shape: polygon(0 18.3%, 81.4% 0, 100% 81%, 100% 84%, 19.2% 100%, 18% 99.7%);
+}
+
+.desk-object--glasses {
+  --x: 30.65%;
+  --y: 60.4%;
+  --w: 44.55%;
+  --h: 22.4%;
+  --sprite-shape: polygon(0 30%, 6% 9%, 11% 7%, 16% 16%, 32% 55%, 36% 59%, 40% 48%, 53% 34%, 68% 33%, 76% 28%, 77% 18%, 84% 8%, 90% 8%, 99% 22%, 100% 55%, 96% 76%, 74% 81%, 70% 65%, 62% 84%, 53% 96%, 36% 100%, 34% 80%, 28% 67%, 12% 31%, 8% 19%, 2% 43%, 0 43%);
+}
+
+/* The end of this pencil starts outside the desktop and is visible when it is pulled inward. */
+.desk-object--blue-pencil {
+  --x: 74.2%;
+  --y: 71.75%;
+  --w: 32%;
+  --h: 23.5%;
+  --sprite-shape: polygon(4% 10%, 15% 12%, 68% 55%, 98.5% 80%, 99% 90%, 96% 100%, 52% 66%, 6.7% 24%, 4% 15%);
+}
+
+.desk-object--guide {
+  --x: 29.1%;
+  --y: 24.5%;
+  --w: 12.4%;
+  --h: 17%;
+  --sprite-shape: polygon(14% 37%, 5% 2%, 91% 2%, 89% 30%, 85% 36%, 95% 80%, 84% 100%, 17% 100%, 3% 76%);
+}
+
+.desk-artboard {
+  --camera-depth: min(23%, 17.5vw);
+  --camera-base: 58%;
+}
+
+.desk-artboard .desk-object--camera {
+  --x: 60.8%;
+  --y: calc(var(--camera-base) - var(--camera-depth) * .89);
+  --h: var(--camera-depth);
+}
+
+.desk-artboard .desk-object--pencil {
+  --x: 44%;
+  --y: 38.8%;
+}
+
+.desk-object--coffee {
+  --x: 85.3%;
+  --y: calc(var(--camera-base) - var(--h) * .96);
+  --w: 14.25%;
+  --h: calc(var(--camera-depth) * 1.41);
+  container-type: size;
+}
+
+.desk-object--coffee .desk-object-picture {
+  --sprite-shape: polygon(77% 0, 100% 0, 100% 100%, 0 100%, 0 33%, 55% 28%);
+  inline-size: min(100%, calc(100cqh * .5394));
+  margin-inline: auto;
+}
+
+.desk-drag-cue {
+  position: absolute;
+  inset: -1.5rem .15rem auto auto;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--strong);
+  font: 750 clamp(.83rem, 1.35vw, 1.22rem)/1.2 var(--display);
+  white-space: nowrap;
+  transform: rotate(-8deg) translateY(3px);
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+
+.desk-stage[data-drag-cue] .desk-drag-cue {
+  opacity: 1;
+  transform: rotate(-8deg);
+}
+
+@media (max-width: 760px) {
+  .desk-object--guide       { --x: 10%; --y: 0%; --w: 30%; --h: 28%; }
+  .desk-object--book-top    { --x: 7.8%; --y: 22.5%; --w: 47%; --h: 15%; }
+  .desk-object--book-lower  { --x: 7%; --y: 26%; --w: 53%; --h: 15%; }
+  .desk-object--manuscripts { --x: 2%; --y: 31%; --w: 60%; --h: 23%; }
+  .desk-object--binder      { --x: 2.75%; --y: 39%; --w: 60%; --h: 25%; }
+  .desk-object--binder-clip { --x: 2%; --y: 30%; --w: 9%; --h: 9%; }
+  .desk-artboard .desk-object--camera { --x: 61%; --y: 45.7%; --w: 35.75%; --h: 22%; }
+  .desk-artboard .desk-object--pencil { --x: 63%; --y: 40.5%; --w: 33%; --h: 8%; }
+  .desk-object--note-cyan   { --x: 56%; --y: 65%; --w: 18%; --h: 11%; }
+  .desk-object--note-yellow { --x: 63%; --y: 69%; --w: 17%; --h: 12%; }
+  .desk-object--mouse       { --x: 80%; --y: 68%; --w: 18%; --h: 13%; }
+  .desk-object--glasses     { --x: 11%; --y: 64%; --w: 57%; --h: 18%; }
+  .desk-object--blue-pencil { --x: 62%; --y: 76.5%; --w: 37%; --h: 10%; }
+  .desk-object--silver-pencil { --x: 58%; --y: 83%; --w: 40%; --h: 12%; }
+  .desk-object--eraser      { --x: 8%; --y: 91%; --w: 14%; --h: 10%; }
+  .desk-object--paperclip-blue   { --x: 12%; --y: 82%; --w: 9%; --h: 6%; }
+  .desk-object--paperclip-yellow { --x: 24%; --y: 85%; --w: 9%; --h: 6%; }
+  .desk-object--coffee      { --x: 35%; --y: 75.1%; --w: 22%; --h: 30.6%; }
+
+  .desk-drag-cue {
+    inset: auto 78% 14% auto;
+    transform: rotate(-8deg) translateY(3px);
+  }
+
+  .desk-drag-cue span {
+    display: inline-block;
+    transform: rotate(-22deg);
+  }
+}

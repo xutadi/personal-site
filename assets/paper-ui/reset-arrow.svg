@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 19" preserveAspectRatio="none">
+<defs>
+<pattern id="grain" width="5" height="7" patternUnits="userSpaceOnUse">
+<path d="M-1 6L2 0M2 7L5 1M5 8L7 4" stroke="#5869b7" stroke-width=".35" opacity=".21"/>
+<path d="M1 6h.7M3 2h.8" stroke="#fff" stroke-width=".45" opacity=".66"/>
+</pattern>
+</defs>
+<path d="M5.3 9A5.4 5.4 0 1 1 7 14.8M5 5.1l.1 4.4l4.1-.8M5.6 14l1.6 1.2" fill="none" stroke="#273bb5" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

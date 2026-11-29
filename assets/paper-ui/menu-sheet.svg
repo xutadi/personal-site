@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 191" preserveAspectRatio="none">
+<defs>
+<pattern id="grain" width="5" height="7" patternUnits="userSpaceOnUse">
+<path d="M-1 6L2 0M2 7L5 1M5 8L7 4" stroke="#5869b7" stroke-width=".35" opacity=".21"/>
+<path d="M1 6h.7M3 2h.8" stroke="#fff" stroke-width=".45" opacity=".66"/>
+</pattern>
+</defs>
+<path d="M5 13L11 8L44 8L77 5.5L106 6L119 8L121 36L119 57L121 90L120 119L122 154L120 185L112 186L105 184L99 188L92 185L82 187L74 185L65 188L57 186L50 188L43 185L34 187L24 184L16 186L8 182L7 144L6 111L7 76L5 47Z" fill="#fffdf5"/>
+<path d="M5 13L11 8L44 8L77 5.5L106 6L119 8L121 36L119 57L121 90L120 119L122 154L120 185L112 186L105 184L99 188L92 185L82 187L74 185L65 188L57 186L50 188L43 185L34 187L24 184L16 186L8 182L7 144L6 111L7 76L5 47Z" fill="url(#grain)" opacity=".78"/>
+<path d="M6 33L5 13L11 8L44 8L77 5.5L106 6L119 8M9 173L8 182L16 186L24 184L34 187M121 130L122 154L120 185L112 186L105 184L99 188" fill="none" stroke="#3039af" opacity=".78" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.12"/>
+<path d="M16 19v149" stroke="#bdc9e9" stroke-width=".7" stroke-dasharray="1.4 2.6" opacity=".78"/>
+<path d="M14 12l5 .4m89 168 5-.6m-11 2.2 7-.6" stroke="#4259ac" stroke-width=".56" opacity=".58" stroke-linecap="round"/>
+</svg>

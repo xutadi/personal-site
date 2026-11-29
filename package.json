@@ -1,0 +1,14 @@
+{
+  "name": "xutadi-personal-site",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "deploy": "wrangler deploy",
+    "preview": "python3 worker/preview.py",
+    "guestbook:migrate": "wrangler d1 migrations apply guestbook --local",
+    "guestbook:review": "node worker/review.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.166.0"
+  }
+}

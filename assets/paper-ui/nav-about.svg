@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 45" preserveAspectRatio="none">
+<defs>
+<pattern id="grain" width="5" height="7" patternUnits="userSpaceOnUse">
+<path d="M-1 6L2 0M2 7L5 1M5 8L7 4" stroke="#5869b7" stroke-width=".35" opacity=".21"/>
+<path d="M1 6h.7M3 2h.8" stroke="#fff" stroke-width=".45" opacity=".66"/>
+</pattern>
+</defs>
+<path d="M12 7L51 4Q78 7 107 4L115 8L116 18L111 34L87 35L48 37L7 38L3 30L5 13Z" fill="#fff68b"/>
+<path d="M12 7L51 4Q78 7 107 4L115 8L116 18L111 34L87 35L48 37L7 38L3 30L5 13Z" fill="url(#grain)" opacity=".61"/>
+<path d="M12 7L51 4Q78 7 107 4L115 8L116 18L111 34L87 35L48 37L7 38L3 30L5 13Z" fill="none" stroke="#3039af" opacity=".85" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.12"/>
+<path d="M6 30l4 3l6-1l-9 6Z" fill="#eada56" opacity=".73"/>
+<path d="M89 8l13-.4m-5 2 7-.2m-13 23 16-1" fill="none" stroke="#5261af" stroke-width=".52" opacity=".56" stroke-linecap="round"/>
+</svg>

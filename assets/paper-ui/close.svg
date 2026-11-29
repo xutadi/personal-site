@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 46" preserveAspectRatio="none">
+<defs>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+<path d="M1 0v5" stroke="#4f58aa" stroke-opacity=".10" stroke-width=".45"/>
+</pattern>
+</defs>
+<path d="M3.5 15.7Q5 10.3 11.2 8.6L104.9 7.2L108.5 13.1L108.1 30.4L96.5 43L6.1 42.8Q3.7 42 3.6 38.1Z" fill="#233ca7" fill-opacity=".13"/>
+<path d="M3.1 13.7 Q4.8 8.2 10.1 6.7 Q21.4 5.7 29.2 5.8 L42 5 Q68 5.6 83 4.8 Q94 3.6 105 5.8 L107 14.2 L106 28.2 L94.4 39.6 Q81 41.7 63 40.5 L44 41 L26.4 40.3 Q13.6 41 5.5 39.9 Q3.2 36.6 3.8 33.7 L2.5 25.7 Z" fill="#fff0ad"/>
+<path d="M3.1 13.7 Q4.8 8.2 10.1 6.7 Q21.4 5.7 29.2 5.8 L42 5 Q68 5.6 83 4.8 Q94 3.6 105 5.8 L107 14.2 L106 28.2 L94.4 39.6 Q81 41.7 63 40.5 L44 41 L26.4 40.3 Q13.6 41 5.5 39.9 Q3.2 36.6 3.8 33.7 L2.5 25.7 Z" fill="url(#grain)"/>
+<path d="M105.5 27.2 Q100.7 29.1 94 29 Q93.7 34 93.3 39.7 L96 39.2 L106.4 28.6 Z" fill="#ffdf72" stroke="#3444a3" stroke-width=".62" vector-effect="non-scaling-stroke"/>
+<path d="M90 39 L95 32 L99 24" fill="none" stroke="#dfb64d" stroke-width=".55" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<path d="M3.1 13.7 Q4.8 8.2 10.1 6.7 Q21.4 5.7 29.2 5.8 L42 5 Q68 5.6 83 4.8 Q94 3.6 105 5.8 L107 14.2 L106 28.2 L94.4 39.6 Q81 41.7 63 40.5 L44 41 L26.4 40.3 Q13.6 41 5.5 39.9 Q3.2 36.6 3.8 33.7 L2.5 25.7 Z" fill="none" stroke="#3348b0" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M6 9 L9 7 L25 6 M35 40.7l12.2 .4 M79 4.5l15.8-.4" fill="none" stroke="#2533a4" stroke-opacity=".32" stroke-width=".42" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</svg>

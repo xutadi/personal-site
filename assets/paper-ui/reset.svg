@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 45" preserveAspectRatio="none">
+<defs>
+<pattern id="grain" width="5" height="7" patternUnits="userSpaceOnUse">
+<path d="M-1 6L2 0M2 7L5 1M5 8L7 4" stroke="#5869b7" stroke-width=".35" opacity=".21"/>
+<path d="M1 6h.7M3 2h.8" stroke="#fff" stroke-width=".45" opacity=".66"/>
+</pattern>
+</defs>
+<path d="M3 12L1 8L6 7L5 5L13 6L19 4L46 5L72 4.5L99 6L115 5L114 10L118 14L114 19L117 23L114 28L116 33L110 38L88 37L60 38L33 36L9 38L6 35L2 31L5 26L2 22L5 18Z" fill="#fffcef"/>
+<path d="M3 12L1 8L6 7L5 5L13 6L19 4L46 5L72 4.5L99 6L115 5L114 10L118 14L114 19L117 23L114 28L116 33L110 38L88 37L60 38L33 36L9 38L6 35L2 31L5 26L2 22L5 18Z" fill="url(#grain)" opacity=".78"/>
+<path d="M5 5L13 6L19 4L46 5L72 4.5L99 6L115 5M116 33L110 38L88 37L60 38L33 36L9 38L6 35L2 31" fill="none" stroke="#3039af" opacity=".78" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.12"/>
+<path d="M7 31l10 2l-8 5Z" fill="#b9e8eb" opacity=".7"/>
+<path d="M13 33l8 .2m77 1 10 .5m-5 2 5 .3" stroke="#4559af" stroke-width=".6" opacity=".58" stroke-linecap="round"/>
+</svg>
