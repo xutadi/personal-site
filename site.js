@@ -37,6 +37,8 @@
   const guide = document.querySelector('#guide');
   const guideTapCue = guide?.querySelector('.desk-tap-cue');
   const dialogue = document.querySelector('[data-dialogue]');
+  const dialogueBox = dialogue?.closest('.desk-dialogue');
+  const reset = document.querySelector('#reset-desk');
   const dots = [...document.querySelectorAll('[data-line]')];
 
   function restartGuideTapCue() {
@@ -47,7 +49,7 @@
     }
   }
 
-  if (guide && dialogue) {
+  if (guide && dialogueBox) {
     const fallbackLines = [
       dialogue.textContent.trim(),
       '往下翻，看看我的独立开发项目。',
@@ -56,10 +58,11 @@
     const lines = fallbackLines.map((line, index) => content.dialogue?.[index] || line);
     guide.setAttribute('data-tap-cue', '');
     window.addEventListener('pageshow', (event) => {
-      if (event.persisted) restartGuideTapCue();
+      if (event.persisted && !dialogueBox.hidden) restartGuideTapCue();
     });
 
     let currentLine = 0;
+    let guideClicks = 0;
     let lineMotion;
 
     function showLine(index) {
@@ -80,8 +83,21 @@
     }
 
     guide.addEventListener('click', () => {
+      if (dialogueBox.hidden) return;
       guide.removeAttribute('data-tap-cue');
+      guideClicks += 1;
+      if (guideClicks === lines.length) {
+        lineMotion?.cancel();
+        dialogueBox.hidden = true;
+        return;
+      }
       showLine((currentLine + 1) % lines.length);
+    });
+    reset?.addEventListener('click', () => {
+      guideClicks = 0;
+      dialogueBox.hidden = false;
+      showLine(0);
+      restartGuideTapCue();
     });
     for (const dot of dots) {
       dot.addEventListener('click', () => showLine(Number(dot.dataset.line)));
@@ -171,7 +187,6 @@
   if (stage) {
     const objects = [...stage.querySelectorAll('[data-drag]')];
     const positions = new Map(objects.map((object) => [object, { x: 0, y: 0, px: 0, py: 0 }]));
-    const reset = document.querySelector('#reset-desk');
     const status = document.querySelector('#desk-status');
     const fromHistory = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
     const firstDeskView = !fromHistory && scrollY < 8 && (!location.hash || location.hash === '#top');
@@ -246,7 +261,6 @@
       finishDrag();
       for (const object of objects) restoreObject(object);
       dragLayer = 0;
-      restartGuideTapCue();
       if (status) status.textContent = '桌面已复位。';
     }
 

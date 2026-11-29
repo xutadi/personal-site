@@ -429,6 +429,20 @@ img { display: block; max-inline-size: 100%; }
 }
 .dialogue-dots button[aria-pressed="true"]::before, .dialogue-dots button:hover::before { background: var(--strong); }
 
+@media (min-width: 761px) {
+  .desk-dialogue {
+    --dialogue-left: calc(var(--guide-face-x) + 3.15rem);
+    --face-offset: 4.1rem;
+    --tail-join: 2.8rem;
+    --tail-half-height: .45rem;
+    --tail-inner-tip: 0px;
+    width: max(14rem, 18%);
+    min-height: 0;
+    padding: clamp(.45rem, .6vw, .7rem) clamp(.55rem, .94vw, 1.1rem) .3rem;
+    font-size: clamp(.92rem, 1.02vw, 1.1rem);
+  }
+}
+
 .desk-controls {
   position: absolute;
   bottom: 2.7%;
