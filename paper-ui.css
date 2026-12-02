@@ -16,7 +16,8 @@ body :is(.nav-tab,.menu-toggle,.reset-desk)::before {
   z-index: -1;
   background: var(--button-illustration) center / 100% 100% no-repeat;
   mask-image: none;
-  filter: drop-shadow(.5px 1.6px .55px rgb(39 55 139 / .20));
+  filter: drop-shadow(.5px 1.8px .55px rgb(20 34 201 / .18));
+  transition: transform 230ms cubic-bezier(.34, 1.56, .64, 1), filter 180ms ease;
 }
 body .nav-tab { min-block-size: 2.75rem; padding-inline: clamp(.88rem, 1.7vw, 1.9rem); }
 body .nav-tab--work { --button-illustration: url("./assets/paper-ui/nav-work.svg"); }
@@ -214,8 +215,8 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   z-index: -2;
   inset: .43em .02em .45em .03em;
   clip-path: polygon(0 20%, 4% 8%, 34% 12%, 59% 5%, 94% 8%, 100% 19%, 99% 82%, 95% 91%, 68% 88%, 33% 98%, 2% 88%);
-  background: var(--paper-grain), #fffbdc;
-  opacity: .88;
+  background: var(--paper-grain), #fff478;
+  opacity: .92;
 }
 .works-all::after {
   content: "";
@@ -225,11 +226,11 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   inset: auto .35em .39em .32em;
   height: .38em;
   clip-path: polygon(0 45%, 8% 25%, 33% 36%, 58% 22%, 75% 40%, 96% 20%, 100% 48%, 97% 62%, 73% 77%, 52% 65%, 26% 82%, 3% 75%);
-  background: linear-gradient(180deg, transparent 22%, #5269b8 38%, #3851b2 59%, #8fa1d4 68%, transparent 84%);
+  background: linear-gradient(180deg, transparent 22%, #223df2 38%, #1422c9 59%, #6986f8 68%, transparent 84%);
   transform: rotate(-1.2deg);
 }
 .works-all:hover::after {
-  background: #4157b5;
+  background: var(--strong);
 }
 .works-all:hover {
   background: none;
@@ -237,12 +238,21 @@ body .dialogue-dots button[aria-pressed="true"]::before {
 
 @media (hover: hover) and (pointer: fine) {
   :is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
-    .dialog-close, .qr-download, .back-to-top, .ticker-toggle):hover::before {
-    filter: brightness(1.04) drop-shadow(1px 2px 1px #27378e42);
+    .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch):hover::before {
+    transform: translateY(-2.5px);
+    filter: brightness(1.03) drop-shadow(1.5px 3.5px 1px rgb(20 34 201 / .22));
+  }
+  :is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
+    .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch):hover {
+    transform: translateY(-2px);
   }
 }
 :is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
-  .dialog-close, .qr-download, .back-to-top, .ticker-toggle):active::before {
+  .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch) {
+  transition: transform 230ms cubic-bezier(.34, 1.56, .64, 1);
+}
+:is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
+  .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch):active::before {
   translate: 0 1px;
 }
 
@@ -319,13 +329,13 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   inline-size: min(26rem, calc(100% - 2rem));
   max-block-size: min(90svh, 40rem);
   padding: 1.28rem 1.42rem 1.1rem;
-  border-width: 1.55px;
-  border-color: #344acc;
-  background: var(--paper-grain), #fffdf2;
-  box-shadow: .22rem .29rem 0 #2944ab66;
+  border-width: 1.65px;
+  border-color: var(--blue);
+  background: var(--paper-grain), var(--paper-ivory);
+  box-shadow: .22rem .29rem 0 var(--ink-shadow);
 }
 
-.wechat-join-dialog::backdrop { background: rgb(24 41 119 / .40); }
+.wechat-join-dialog::backdrop { background: rgb(20 34 201 / .36); }
 
 .wechat-dialog-titlebar {
   display: flex;
@@ -366,8 +376,8 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   justify-self: start;
   padding: .06rem .25rem;
   min-inline-size: 2.15rem;
-  background: #e3f7f7;
-  color: #1f3295;
+  background: var(--blue-paper);
+  color: var(--strong);
   text-align: center;
   font-weight: 720;
   clip-path: polygon(2% 6%, 98% 0%, 100% 87%, 94% 97%, 0 100%);
@@ -379,15 +389,15 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   display: inline-block;
   margin-inline-start: .22rem;
   padding: .05rem .45rem;
-  background: #ddf5fa;
-  color: #182985;
+  background: var(--blue-wash);
+  color: var(--strong);
   font: 650 .96rem/1.55 var(--sans);
   user-select: all;
 }
 .wechat-note-sticker {
   display: inline-block;
   padding: .04rem .43rem;
-  background: #fff18b81;
+  background: color-mix(in srgb, var(--yellow) 70%, transparent);
   clip-path: polygon(0 1%, 100% 2%, 98% 100%, 4% 96%);
   font-weight: 720;
 }

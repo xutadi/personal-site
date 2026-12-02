@@ -275,17 +275,19 @@
     '.works-all', '.works-next', '.about-note', '.contact-main', '.ticker-items', '.work-dialog',
     '.guestbook-brand h1', '.guestbook-actions', '.guestbook-note', '.owner-note',
     '.guestbook > .wall-status', '.guestbook > button',
+    '.projects-main h1', '.projects-intro', '.paper-note h2', '.paper-note p',
+    '.project-entry h1', '.project-entry p', '.project-launch',
   ].join(',');
   const graphicOnly = '.lettering-run, .site-stamp, .sr-only, .wechat-request-address, .wechat-handle, .guestbook-back-arrow, script, style, svg';
-  const titles = '.desk-intro, #works-heading, .about-note h2, .work-card-title, .work-dialog h2, .guestbook-brand h1, .owner-note h2';
-  const bodyCopy = '.desk-dialogue, .about-copy, .work-card-summary, .work-dialog p, .achievement-stat time, .note-message, .owner-note p';
+  const titles = '.desk-intro, #works-heading, .about-note h2, .work-card-title, .work-dialog h2, .guestbook-brand h1, .owner-note h2, .projects-main h1, .project-entry h1, .paper-note h2, .project-wall-title';
+  const bodyCopy = '.desk-dialogue, .about-copy, .work-card-summary, .work-dialog p, .achievement-stat time, .note-message, .owner-note p, .projects-intro, .project-entry p, .paper-note p:not(.note-signature)';
   const artwork = new Map();
   const glyphCache = new Map();
   const punctuation = /^[，,。、：:｜×·.？\-「」]$/u;
   const asciiWord = /^[A-Za-z]+$|^[0-9][0-9.,-]*$/u;
   const wordPattern = /[A-Za-z]+|[0-9]+(?:[.,-][0-9]+)*|[^]/gu;
   const fixedShapes = Object.assign(Object.create(null), han, latinAndMarks);
-  const ink = '#1618b3';
+  const ink = '#1422c9';
   const compactWidth = { I: .56, t: .76, r: .78, m: 1.26, '.': .46, ',': .46, '-': .72 };
   const rounded = value => Number(value.toFixed(2));
 
@@ -348,7 +350,7 @@
       const symbol = punctuation.test(letter);
       const display = role === 'display';
       const label = role === 'label';
-      const stroke = symbol ? 7.4 : (display ? 12.6 : label ? (isHan ? 9.4 : 10.5) : role === 'emphasis' ? 9 : 8.15)
+      const stroke = symbol ? 7.4 : (display ? 12.6 : label ? (isHan ? 9.4 : 10.5) : role === 'emphasis' ? 9.2 : 8.45)
         - Math.max(outlines.length - 7, 0) * .26;
       const skew = symbol ? 0 : display ? .4 : label ? .32 : role === 'dialogue' ? .35 : .26;
       const strokePaths = outlines.map(outline => '<path d="' + outline + '"/>').join('');
@@ -361,7 +363,7 @@
       offset += advance;
       const top = isHan || symbol ? 8 : 16;
       const height = isHan || symbol ? 1.04 : .93;
-      const accent = display ? '<g opacity=".65" transform="translate(1.65 1.05)">' + strokeGroup('#5cd8f4') + '</g>' : '';
+      const accent = display ? '<g opacity=".65" transform="translate(1.65 1.05)">' + strokeGroup('#55e6fb') + '</g>' : '';
       return '<g transform="translate(' + start + ' ' + top + ') scale(' + rounded(scale) + ' ' + height + ')">' +
         '<g transform="matrix(1 0 ' + (-skew) + ' 1 ' + rounded(skew * 50) + ' 0)">' +
         accent + strokeGroup(ink) + '<g fill="' + ink + '">' + terminal + '</g></g></g>';
