@@ -1,6 +1,7 @@
 (() => {
   const wall = document.querySelector('[data-note-wall]');
   const underlay = document.querySelector('[data-note-underlay]');
+  const visitorWall = document.querySelector('[data-visitor-wall]');
   const board = wall.parentElement;
   const status = document.querySelector('[data-wall-status]');
   const submissionStatus = document.querySelector('[data-submission-status]');
@@ -27,15 +28,18 @@
   const noteDirections = {
     ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
   };
+  const BASE_VISITOR_LAYER = 30;
   let nextCursor = null;
   let submissionId;
-  let samples = true;
+  let spreadVisitors = false;
+  let newestNoteId = null;
+  let drawnVisitorKey = '';
   let packedWidth = 0;
   let layoutFrame = 0;
   let drawnNotes = -1;
   let drawnBacking = -1;
   let noteDrag;
-  let noteLayer = 10;
+  let noteLayer = BASE_VISITOR_LAYER;
   const svgNamespace = 'http://www.w3.org/2000/svg';
 
   function displayDate(time, date) {
@@ -162,10 +166,13 @@
 
   function finishNoteDrag(event) {
     if (!noteDrag || (event && noteDrag.pointerId !== event.pointerId)) return;
-    const { note, pointerId } = noteDrag;
+    const { note, pointerId, moved, startX, startY } = noteDrag;
     noteDrag = undefined;
     note.removeAttribute('data-note-dragging');
     if (note.hasPointerCapture(pointerId)) note.releasePointerCapture(pointerId);
+    if (!moved && event?.type === 'pointerup' && note.closest('[data-visitor-wall]')) {
+      positionNote(note, startX, startY, ++noteLayer);
+    }
   }
 
   board.addEventListener('pointerdown', (event) => {
@@ -173,7 +180,7 @@
     const note = event.target.closest('.guestbook-note');
     if (!note || (event.pointerType === 'touch' && !event.target.closest('.guestbook-note-grip'))) return;
     const { x: startX = 0, y: startY = 0 } = notePositions.get(note.dataset.noteKey) ?? {};
-    noteDrag = { note, startX, startY, pageX: event.pageX, pageY: event.pageY, pointerId: event.pointerId };
+    noteDrag = { note, startX, startY, pageX: event.pageX, pageY: event.pageY, pointerId: event.pointerId, moved: false };
     note.setPointerCapture(event.pointerId);
   });
 
@@ -184,6 +191,7 @@
     const dy = event.pageY - pageY;
     if (noteDrag.layer === undefined) {
       if (Math.hypot(dx, dy) < 4) return;
+      noteDrag.moved = true;
       noteDrag.layer = ++noteLayer;
       note.setAttribute('data-note-dragging', '');
     }
@@ -228,6 +236,86 @@
     return { width, inset, columns, overlap, noteWidth, rows };
   }
 
+  function noteHash(value) {
+    let hash = 0;
+    for (const char of String(value || '')) {
+      hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+    }
+    return hash;
+  }
+
+  function arrangeVisitors({ width, inset }) {
+    const cards = [...visitorWall.children];
+    if (!cards.length) {
+      visitorWall.removeAttribute('data-arranged');
+      return 0;
+    }
+    visitorWall.setAttribute('data-arranged', '');
+    const visitorWidth = width < 600
+      ? Math.min(276, Math.max(200, width - 36))
+      : Math.min(286, Math.max(216, width * 0.21));
+    visitorWall.style.setProperty('--visitor-note-width', `${visitorWidth}px`);
+
+    const heights = cards.map(card => card.offsetHeight);
+    let bottom = 0;
+
+    if (spreadVisitors && cards.length > 1) {
+      const gap = width < 600 ? 14 : 20;
+      const columns = Math.max(1, Math.min(cards.length, Math.floor((width - inset * 2 + gap) / (visitorWidth + gap))));
+      const gridWidth = columns * visitorWidth + (columns - 1) * gap;
+      const startX = Math.max(inset, (width - gridWidth) / 2);
+      const startY = width < 600 ? 22 : 34;
+      const edges = Array.from({ length: columns }, () => startY);
+
+      for (const [index, card] of cards.entries()) {
+        const column = index < columns ? index : edges.indexOf(Math.min(...edges));
+        const top = edges[column];
+        const left = startX + column * (visitorWidth + gap);
+        const hash = noteHash(card.dataset.noteKey);
+        const lean = (((hash % 9) - 4) * 0.85).toFixed(2);
+        card.style.setProperty('--wall-note-left', `${left}px`);
+        card.style.setProperty('--wall-note-top', `${top}px`);
+        card.style.setProperty('--note-lean', `${lean}deg`);
+        const end = top + heights[index];
+        edges[column] = end + gap;
+        bottom = Math.max(bottom, end);
+      }
+      return bottom;
+    }
+
+    const anchorX = (width - visitorWidth) / 2;
+    const boardDocTop = Math.max(0, board.getBoundingClientRect().top + window.scrollY);
+    const firstScreenHeight = Math.max(360, window.innerHeight - boardDocTop);
+    const topHeight = heights[0] || 200;
+    const anchorY = Math.round(Math.max(
+      width < 600 ? 24 : 44,
+      Math.min(width < 600 ? 110 : 210, (firstScreenHeight - topHeight) * 0.38)
+    ));
+    const maxSpreadX = width < 600 ? Math.min(24, Math.max(8, (width - visitorWidth) * 0.36)) : Math.min(54, width * 0.045);
+    const maxSpreadY = width < 600 ? 22 : 34;
+
+    for (const [ageIndex, card] of cards.entries()) {
+      let dx = 0;
+      let dy = 0;
+      let lean = '-1.20';
+      if (ageIndex > 0) {
+        const hash = noteHash(card.dataset.noteKey);
+        const ring = Math.min(1, 0.38 + Math.min(ageIndex, 8) * 0.08);
+        const theta = ageIndex * 2.399963 + (hash % 360) * 0.004;
+        dx = Math.round(Math.cos(theta) * maxSpreadX * ring);
+        dy = Math.round(Math.sin(theta) * maxSpreadY * ring + Math.min(ageIndex, 6) * 3);
+        lean = (((hash % 11) - 5) * 1.15).toFixed(2);
+      }
+      const left = Math.max(inset, Math.min(width - visitorWidth - inset, anchorX + dx));
+      const top = Math.max(16, anchorY + dy);
+      card.style.setProperty('--wall-note-left', `${left}px`);
+      card.style.setProperty('--wall-note-top', `${top}px`);
+      card.style.setProperty('--note-lean', `${lean}deg`);
+      bottom = Math.max(bottom, top + heights[ageIndex]);
+    }
+    return bottom;
+  }
+
   function arrangeWall({ width, inset, columns, overlap, noteWidth }) {
     if (!width) return;
     packedWidth = width;
@@ -249,7 +337,6 @@
       edges[column] = end - overlapY + ((index * 7) % 17);
       bottom = Math.max(bottom, end);
     }
-    wall.style.setProperty('--wall-height', `${bottom + 19}px`);
 
     underlay.style.setProperty('--wall-note-width', `${noteWidth}px`);
     const step = noteWidth - overlap;
@@ -262,6 +349,9 @@
       card.style.setProperty('--wall-note-left', `${left}px`);
       card.style.setProperty('--wall-note-top', `${top}px`);
     });
+
+    const visitorBottom = arrangeVisitors({ width, inset });
+    wall.style.setProperty('--wall-height', `${Math.max(bottom, visitorBottom) + 24}px`);
 
     if (notePositions.size) {
       for (const note of board.querySelectorAll('[data-note-key]')) {
@@ -297,18 +387,18 @@
 
   function showWall(forceRender = true) {
     const geometry = measureWall();
-    const notes = samples ? examples : approved;
+    const notes = examples;
     const amount = Math.max(0, Math.min(78, geometry.columns * geometry.rows) - notes.length);
     const backing = Math.min(45, geometry.columns * (geometry.rows - 1));
-    if (forceRender || drawnNotes !== amount || drawnBacking !== backing || geometry.width !== packedWidth) {
+    const visitorKey = approved.map((note) => note.id).join(',');
+    if (forceRender || drawnNotes !== amount || drawnBacking !== backing || drawnVisitorKey !== visitorKey || geometry.width !== packedWidth) {
       finishNoteDrag();
     }
-    if (forceRender || drawnNotes !== amount) {
+    if (drawnNotes !== amount) {
       const sketches = Array.from({ length: amount }, (_, index) => makeSketch(index, `sketch:${index}`));
       const entries = [];
       for (const [index, note] of notes.entries()) {
-        const key = samples ? `sample:${index}` : `visitor:${note.id}`;
-        entries.push(renderNote(note, key, !samples));
+        entries.push(renderNote(note, `sample:${index}`, false));
         entries.push(...sketches.slice(Math.floor(index * amount / notes.length), Math.floor((index + 1) * amount / notes.length)));
       }
       wall.replaceChildren(...(notes.length ? entries : sketches));
@@ -318,16 +408,32 @@
       underlay.replaceChildren(...Array.from({ length: backing }, (_, index) => makeSketch(index + 5, `back:${index}`)));
       drawnBacking = backing;
     }
+    if (forceRender || drawnVisitorKey !== visitorKey) {
+      const visitorItems = approved.map((note, index) => {
+        const item = renderNote(note, `visitor:${note.id}`, true);
+        item.style.setProperty('--visitor-layer', String(BASE_VISITOR_LAYER + (approved.length - 1 - index)));
+        if (index === 0) item.setAttribute('data-note-top', '');
+        if (note.id === newestNoteId) {
+          item.setAttribute('data-note-fresh', '');
+          item.addEventListener('animationend', () => item.removeAttribute('data-note-fresh'), { once: true });
+          setTimeout(() => item.removeAttribute('data-note-fresh'), 700);
+        }
+        return item;
+      });
+      visitorWall.replaceChildren(...visitorItems);
+      drawnVisitorKey = visitorKey;
+      noteLayer = Math.max(noteLayer, BASE_VISITOR_LAYER + approved.length + 2);
+    }
     arrangeWall(geometry);
-    toggle.hidden = approved.length === 0;
-    toggle.textContent = samples ? '看访客留言' : '看预填便签';
-    more.hidden = samples || !nextCursor;
+    toggle.hidden = approved.length < 2;
+    toggle.textContent = spreadVisitors ? '收拢到中心' : `摊开访客便签 (${approved.length})`;
+    more.hidden = !nextCursor;
   }
 
   showWall();
 
   if (location.protocol === 'file:') {
-    wall.setAttribute('aria-busy', 'false');
+    visitorWall.setAttribute('aria-busy', 'false');
     return;
   }
 
@@ -345,14 +451,13 @@
 
   async function loadWall() {
     retry.disabled = true;
-    wall.setAttribute('aria-busy', 'true');
+    visitorWall.setAttribute('aria-busy', 'true');
     status.textContent = '正在加载访客留言…';
     try {
       const page = await loadNotes();
       approved.splice(0, approved.length, ...page.notes);
       nextCursor = page.nextCursor;
-      samples = approved.length === 0;
-      showWall();
+      showWall(true);
       retry.hidden = true;
       status.textContent = '';
     } catch {
@@ -360,30 +465,41 @@
       status.textContent = '暂时无法加载访客留言。';
     } finally {
       retry.disabled = false;
-      wall.setAttribute('aria-busy', 'false');
+      visitorWall.setAttribute('aria-busy', 'false');
     }
   }
 
   toggle.addEventListener('click', () => {
-    samples = !samples;
-    showWall();
+    spreadVisitors = !spreadVisitors;
+    for (const key of notePositions.keys()) {
+      if (key.startsWith('visitor:')) notePositions.delete(key);
+    }
+    for (const note of visitorWall.querySelectorAll('.guestbook-note')) {
+      note.removeAttribute('data-note-moved');
+      for (const property of ['--note-drag-x', '--note-drag-y', '--note-drag-layer']) {
+        note.style.removeProperty(property);
+      }
+    }
+    showWall(false);
   });
   retry.addEventListener('click', loadWall);
   more.addEventListener('click', async () => {
     if (!nextCursor) return;
     more.disabled = true;
-    wall.setAttribute('aria-busy', 'true');
+    visitorWall.setAttribute('aria-busy', 'true');
     try {
       const page = await loadNotes(nextCursor);
-      approved.push(...page.notes);
+      const seen = new Set(approved.map((item) => item.id));
+      const added = page.notes.filter((item) => !seen.has(item.id));
+      approved.push(...added);
       nextCursor = page.nextCursor;
-      showWall();
-      status.textContent = page.notes.length ? `已加载 ${page.notes.length} 张便签。` : '已显示全部留言。';
+      showWall(true);
+      status.textContent = added.length ? `已加载 ${added.length} 张便签。` : '已显示全部留言。';
     } catch {
       status.textContent = '加载失败，请再试一次。';
     } finally {
       more.disabled = false;
-      wall.setAttribute('aria-busy', 'false');
+      visitorWall.setAttribute('aria-busy', 'false');
     }
   });
 
@@ -423,14 +539,43 @@
       });
       if (response.status === 429) {
         result.textContent = '提交得有点频繁，请稍后再试。';
-      } else if (response.status !== 202) {
-        throw new Error('Failed to submit note');
-      } else {
+      } else if (response.status === 400) {
+        result.textContent = '留言内容或昵称不符合要求，请检查后再试。';
+      } else if (response.status === 403) {
+        result.textContent = '当前访问地址未获得留言权限，请联系站长检查配置。';
+      } else if (response.status === 202) {
         form.reset();
         submissionId = undefined;
         result.textContent = '';
         dialog.close();
         submissionStatus.textContent = '已收到，审核后上墙。';
+      } else if (!response.ok) {
+        throw new Error('Failed to submit note');
+      } else {
+        const payload = await response.json().catch(() => null);
+        form.reset();
+        submissionId = undefined;
+        result.textContent = '';
+        dialog.close();
+        if (payload?.note) {
+          const existingIndex = approved.findIndex((item) => item.id === payload.note.id);
+          if (existingIndex !== -1) approved.splice(existingIndex, 1);
+          approved.unshift(payload.note);
+          notePositions.delete(`visitor:${payload.note.id}`);
+          newestNoteId = payload.note.id;
+          spreadVisitors = false;
+          showWall(true);
+          newestNoteId = null;
+          submissionStatus.textContent = '已贴上留言墙最上层！拖动图钉可挪动查看下方便签。';
+          const freshCard = visitorWall.querySelector('[data-note-top]');
+          if (freshCard) {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            freshCard.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
+          }
+        } else {
+          submissionStatus.textContent = '已贴上留言墙，请刷新查看。';
+          await loadWall();
+        }
       }
     } catch {
       result.textContent = '暂时无法提交，内容已保留。请稍后再试。';

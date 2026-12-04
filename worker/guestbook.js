@@ -106,12 +106,19 @@ export default {
         });
         if (!success) return json({ error: 'rate_limit' }, 429, headers);
 
+        const now = Date.now();
         await env.DB.prepare(`
-          INSERT INTO notes (id, message, nickname, color, created_at)
-          VALUES (?, ?, ?, ?, ?)
+          INSERT INTO notes (id, message, nickname, color, status, created_at, approved_at)
+          VALUES (?, ?, ?, ?, 'approved', ?, ?)
           ON CONFLICT(id) DO NOTHING
-        `).bind(note.id, note.message, note.nickname, note.color, Date.now()).run();
-        return json({ status: 'pending' }, 202, headers);
+        `).bind(note.id, note.message, note.nickname, note.color, now, now).run();
+        const saved = await env.DB.prepare(`
+          SELECT id, message, nickname, color, approved_at AS approvedAt,
+            date(created_at / 1000, 'unixepoch', '+8 hours') AS createdDate
+          FROM notes WHERE id = ? AND status = 'approved'
+        `).bind(note.id).first();
+        if (!saved) return json({ error: 'unavailable' }, 503, headers);
+        return json({ status: 'approved', note: saved }, 201, headers);
       }
     } catch {
       return json({ error: 'unavailable' }, 503, headers);

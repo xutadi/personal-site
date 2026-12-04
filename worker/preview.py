@@ -113,11 +113,12 @@ def main():
     ) as preview:
         public_port = preview.server_address[1]
         address = f"http://{args.ip}:{public_port}"
+        allowed_origins = f"{address},http://localhost:{public_port}" if args.ip == IPv4Address("127.0.0.1") else address
         worker = subprocess.Popen([
             "node", "node_modules/wrangler/bin/wrangler.js", "dev",
             "--ip", "127.0.0.1", "--port", str(worker_port), "--no-bundle", "--show-interactive-dev-session=false",
             "--assets", empty_assets,
-            "--var", f"GUESTBOOK_ORIGINS:{address}",
+            "--var", f"GUESTBOOK_ORIGINS:{allowed_origins}",
         ], cwd=ROOT, stdin=subprocess.DEVNULL, env={**os.environ, "WRANGLER_SEND_METRICS": "false"})
         try:
             for _ in range(60):

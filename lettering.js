@@ -414,7 +414,7 @@
       run.append(plain);
     }
     node.replaceWith(run);
-    return Boolean(parent.closest('.guestbook-wall .guestbook-note'));
+    return Boolean(parent.closest('.guestbook-board .guestbook-note'));
   }
 
   function collect(node, pending) {

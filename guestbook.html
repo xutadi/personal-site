@@ -7,11 +7,11 @@
   <meta name="description" content="写一张便签，说说你逛徐塔迪个人网站的感受。">
   <title>访客留言墙｜徐塔迪</title>
   <link rel="stylesheet" href="./styles.css?v=16">
-  <link rel="stylesheet" href="./sections.css?v=32">
+  <link rel="stylesheet" href="./sections.css?v=33">
   <link rel="stylesheet" href="./paper-ui.css?v=12">
   <script src="./content.js?v=15" defer></script>
-  <script src="./guestbook.js?v=10" defer></script>
-  <script src="./lettering.js?v=8" defer></script>
+  <script src="./guestbook.js?v=11" defer></script>
+  <script src="./lettering.js?v=9" defer></script>
 </head>
 <body class="guestbook-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -31,7 +31,7 @@
   <main id="main" class="guestbook">
     <div class="guestbook-actions">
       <button class="project-launch" type="button" data-write-note hidden>写一张便签</button>
-      <button class="text-button" type="button" data-toggle-wall hidden>看访客留言</button>
+      <button class="text-button" type="button" data-toggle-wall hidden>摊开访客便签</button>
     </div>
     <p class="wall-status" role="status" data-submission-status></p>
     <p class="wall-status" role="status" data-wall-status></p>
@@ -39,7 +39,8 @@
     <p id="note-move-help" class="sr-only">可拖动图钉。用键盘时，按方向键移动便签，按 Escape 归位。</p>
     <div class="guestbook-board">
       <ul class="guestbook-underlay" data-note-underlay aria-hidden="true"></ul>
-      <ul class="guestbook-wall" data-note-wall aria-label="访客便签" aria-busy="true"></ul>
+      <ul class="guestbook-wall" data-note-wall aria-label="预填示例便签"></ul>
+      <ul class="guestbook-visitor-stack" data-visitor-wall aria-label="访客留言便签" aria-busy="true"></ul>
     </div>
     <button class="project-launch" type="button" data-more-notes hidden>查看更多</button>
     <noscript><p>请启用 JavaScript 浏览留言墙或写便签。</p></noscript>
@@ -122,7 +123,7 @@
       <button class="dialog-close" type="button" data-close-note>关闭</button>
     </div>
     <h2 id="write-note-title">写一张便签</h2>
-    <p>审核通过后，留言和你填写的昵称会在墙上公开。</p>
+    <p>提交后，你的便签会直接贴在留言墙正中央的最上层公开显示。</p>
     <form class="note-form" data-note-form>
       <label for="note-message">留言 <span>1–180 字</span></label>
       <textarea id="note-message" name="message" rows="5" maxlength="360" required></textarea>
