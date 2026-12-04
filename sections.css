@@ -1078,7 +1078,8 @@
   margin-block-end: .57rem;
   font: 850 1.44rem/1.15 var(--display);
 }
-.owner-note p { font-size: .98rem; line-height: 1.54; }
+.owner-note p { font-size: .98rem; font-weight: 580; line-height: 1.54; }
+.owner-note p a { text-underline-offset: .18em; }
 .owner-note .guestbook-note-footer { margin-block-start: .45rem; }
 .owner-note .guestbook-signature {
   padding: .23rem .48rem;

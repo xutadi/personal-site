@@ -262,9 +262,9 @@ body .dialogue-dots button[aria-pressed="true"]::before {
 }
 .lettering-glyph::after {
   position: absolute;
-  inset: 50% -3% auto;
+  inset: 50% -1.5% auto;
   z-index: 1;
-  block-size: 1.2em;
+  block-size: 1.1em;
   background: var(--lettering-art) center / 100% 100% no-repeat;
   transform: translateY(-50%);
   content: "";
@@ -274,16 +274,16 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   white-space: nowrap;
 }
 .lettering-mark::after {
+  inset: 50% -3% auto;
+  block-size: 1.2em;
   background-size: contain;
 }
 #desk-title .lettering-mark::after {
   inset-inline: -6%;
   block-size: 1.24em;
 }
-.nav-tab--contact {
-  font-weight: 800;
-  font-style: oblique 10deg;
-  letter-spacing: .03em;
+.guestbook-page :is(.note-message, .owner-note p, .guestbook-signature, .guestbook-date-sticker) {
+  font-style: oblique 12deg;
 }
 .guestbook-page .guestbook-date-sticker .lettering-glyph::after {
   inset-inline: 0;

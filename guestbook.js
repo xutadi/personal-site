@@ -5,7 +5,6 @@
   const board = wall.parentElement;
   const status = document.querySelector('[data-wall-status]');
   const submissionStatus = document.querySelector('[data-submission-status]');
-  const toggle = document.querySelector('[data-toggle-wall]');
   const retry = document.querySelector('[data-wall-retry]');
   const more = document.querySelector('[data-more-notes]');
   const write = document.querySelector('[data-write-note]');
@@ -31,7 +30,6 @@
   const BASE_VISITOR_LAYER = 30;
   let nextCursor = null;
   let submissionId;
-  let spreadVisitors = false;
   let newestNoteId = null;
   let drawnVisitorKey = '';
   let packedWidth = 0;
@@ -244,7 +242,7 @@
     return hash;
   }
 
-  function arrangeVisitors({ width, inset, noteWidth }) {
+  function arrangeVisitors({ width, inset, columns, overlap, noteWidth, bottom: boardBottom }) {
     const cards = [...visitorWall.children];
     if (!cards.length) {
       visitorWall.removeAttribute('data-arranged');
@@ -255,61 +253,81 @@
     visitorWall.style.setProperty('--wall-note-width', `${visitorWidth}px`);
 
     const heights = cards.map(card => card.offsetHeight);
-    let bottom = 0;
-
-    if (spreadVisitors && cards.length > 1) {
-      const gap = width < 600 ? 14 : 20;
-      const columns = Math.max(1, Math.min(cards.length, Math.floor((width - inset * 2 + gap) / (visitorWidth + gap))));
-      const gridWidth = columns * visitorWidth + (columns - 1) * gap;
-      const startX = Math.max(inset, (width - gridWidth) / 2);
-      const startY = width < 600 ? 22 : 34;
-      const edges = Array.from({ length: columns }, () => startY);
-
-      for (const [index, card] of cards.entries()) {
-        const column = index < columns ? index : edges.indexOf(Math.min(...edges));
-        const top = edges[column];
-        const left = startX + column * (visitorWidth + gap);
-        const hash = noteHash(card.dataset.noteKey);
-        const lean = (((hash % 9) - 4) * 0.85).toFixed(2);
-        card.style.setProperty('--wall-note-left', `${left}px`);
-        card.style.setProperty('--wall-note-top', `${top}px`);
-        card.style.setProperty('--note-lean', `${lean}deg`);
-        const end = top + heights[index];
-        edges[column] = end + gap;
-        bottom = Math.max(bottom, end);
-      }
-      return bottom;
-    }
-
-    const anchorX = (width - visitorWidth) / 2;
+    const stepX = Math.max(1, visitorWidth - overlap);
+    const stepY = Math.max(120, Math.round(visitorWidth * 0.96));
+    const maxLeft = Math.max(inset, width - visitorWidth - inset);
+    const centerX = Math.max(inset, Math.min(maxLeft, (width - visitorWidth) / 2));
     const boardDocTop = Math.max(0, board.getBoundingClientRect().top + window.scrollY);
     const firstScreenHeight = Math.max(360, window.innerHeight - boardDocTop);
-    const topHeight = heights[0] || 200;
+    const topHeight = heights[0] || Math.round(visitorWidth * 0.96);
     const anchorY = Math.round(Math.max(
       width < 600 ? 24 : 44,
       Math.min(width < 600 ? 110 : 210, (firstScreenHeight - topHeight) * 0.38)
     ));
-    const maxSpreadX = width < 600 ? Math.min(24, Math.max(8, noteWidth * 0.16)) : Math.min(44, noteWidth * 0.24);
-    const maxSpreadY = width < 600 ? 18 : 26;
+    const maxTop = Math.max(anchorY + stepY * 2, boardBottom - topHeight);
 
-    for (const [ageIndex, card] of cards.entries()) {
-      let dx = 0;
-      let dy = 0;
-      let lean = '-1.20';
-      if (ageIndex > 0) {
-        const hash = noteHash(card.dataset.noteKey);
-        const ring = Math.min(1, 0.38 + Math.min(ageIndex, 8) * 0.08);
-        const theta = ageIndex * 2.399963 + (hash % 360) * 0.004;
-        dx = Math.round(Math.cos(theta) * maxSpreadX * ring);
-        dy = Math.round(Math.sin(theta) * maxSpreadY * ring + Math.min(ageIndex, 6) * 3);
-        lean = (((hash % 11) - 5) * 1.15).toFixed(2);
+    const slots = [];
+    if (columns >= 3) {
+      const dcLimit = columns + 1;
+      const drMin = -Math.floor((anchorY - 16) / stepY);
+      const drMax = Math.floor((maxTop - anchorY) / stepY);
+      for (let dr = drMin; dr <= drMax; dr++) {
+        const top = Math.round(anchorY + dr * stepY);
+        if (top < 16 || top > maxTop) continue;
+        for (let dc = -dcLimit; dc <= dcLimit; dc++) {
+          const rawLeft = centerX + dc * stepX;
+          if (rawLeft < inset - 4 || rawLeft > maxLeft + 4) continue;
+          const left = Math.round(Math.max(inset, Math.min(maxLeft, rawLeft)));
+          slots.push({
+            left,
+            top,
+            dist: Math.hypot(dc, dr * 1.05),
+            angle: Math.atan2(dr, dc),
+          });
+        }
       }
-      const left = Math.max(inset, Math.min(width - visitorWidth - inset, anchorX + dx));
-      const top = Math.max(16, anchorY + dy);
+      slots.sort((a, b) => (a.dist - b.dist) || (a.angle - b.angle));
+    } else {
+      slots.push({ left: Math.round(centerX), top: anchorY, dist: 0, angle: 0 });
+      const leftCol = Math.round(inset);
+      const rightCol = Math.round(maxLeft);
+      const rowOffsets = [];
+      for (let dr = 1; anchorY + dr * stepY <= maxTop; dr++) rowOffsets.push(dr);
+      if (anchorY - stepY >= 16) rowOffsets.splice(1, 0, -1);
+      for (const dr of rowOffsets) {
+        const top = Math.round(anchorY + dr * stepY);
+        const absDr = Math.abs(dr);
+        slots.push({ left: leftCol, top, dist: absDr + 0.1, angle: -1 });
+        if (rightCol - leftCol > visitorWidth * 0.35) {
+          slots.push({ left: rightCol, top, dist: absDr + 0.2, angle: 1 });
+        }
+      }
+      slots.sort((a, b) => (a.dist - b.dist) || (a.angle - b.angle));
+    }
+
+    if (!slots.length) slots.push({ left: Math.round(centerX), top: anchorY, dist: 0, angle: 0 });
+
+    let bottom = 0;
+    for (const [index, card] of cards.entries()) {
+      const chronoIndex = cards.length - 1 - index;
+      const layerIndex = Math.floor(chronoIndex / slots.length);
+      const slot = slots[chronoIndex % slots.length];
+      const hash = noteHash(card.dataset.noteKey);
+      let left = slot.left;
+      let top = slot.top;
+      if (layerIndex > 0) {
+        const dx = ((layerIndex * 11 + hash) % 15) - 7;
+        const dy = ((layerIndex * 9 + hash) % 13) - 6;
+        left = Math.max(inset, Math.min(maxLeft, left + dx));
+        top = Math.max(16, top + dy);
+      }
+      const lean = chronoIndex === 0 && layerIndex === 0
+        ? '-1.20'
+        : (((hash % 9) - 4) * 0.95).toFixed(2);
       card.style.setProperty('--wall-note-left', `${left}px`);
       card.style.setProperty('--wall-note-top', `${top}px`);
       card.style.setProperty('--note-lean', `${lean}deg`);
-      bottom = Math.max(bottom, top + heights[ageIndex]);
+      bottom = Math.max(bottom, top + heights[index]);
     }
     return bottom;
   }
@@ -348,7 +366,7 @@
       card.style.setProperty('--wall-note-top', `${top}px`);
     });
 
-    const visitorBottom = arrangeVisitors({ width, inset, noteWidth });
+    const visitorBottom = arrangeVisitors({ width, inset, columns, overlap, noteWidth, bottom });
     wall.style.setProperty('--wall-height', `${Math.max(bottom, visitorBottom) + 24}px`);
 
     if (notePositions.size) {
@@ -423,8 +441,6 @@
       noteLayer = Math.max(noteLayer, BASE_VISITOR_LAYER + approved.length + 2);
     }
     arrangeWall(geometry);
-    toggle.hidden = approved.length < 2;
-    toggle.textContent = spreadVisitors ? '收拢到中心' : `摊开访客便签 (${approved.length})`;
     more.hidden = !nextCursor;
   }
 
@@ -467,19 +483,6 @@
     }
   }
 
-  toggle.addEventListener('click', () => {
-    spreadVisitors = !spreadVisitors;
-    for (const key of notePositions.keys()) {
-      if (key.startsWith('visitor:')) notePositions.delete(key);
-    }
-    for (const note of visitorWall.querySelectorAll('.guestbook-note')) {
-      note.removeAttribute('data-note-moved');
-      for (const property of ['--note-drag-x', '--note-drag-y', '--note-drag-layer']) {
-        note.style.removeProperty(property);
-      }
-    }
-    showWall(false);
-  });
   retry.addEventListener('click', loadWall);
   more.addEventListener('click', async () => {
     if (!nextCursor) return;
@@ -561,10 +564,9 @@
           approved.unshift(payload.note);
           notePositions.delete(`visitor:${payload.note.id}`);
           newestNoteId = payload.note.id;
-          spreadVisitors = false;
           showWall(true);
           newestNoteId = null;
-          submissionStatus.textContent = '已贴上留言墙最上层！拖动图钉可挪动查看下方便签。';
+          submissionStatus.textContent = '已贴上留言墙！拖动图钉可挪动便签。';
           const freshCard = visitorWall.querySelector('[data-note-top]');
           if (freshCard) {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
