@@ -743,7 +743,6 @@
 }
 
 .guestbook-visitor-stack {
-  --note-min: clamp(9.5rem, calc(var(--visitor-note-width, 15.5rem) * .84), 16.5rem);
   position: absolute;
   inset: 0;
   padding: 0;
@@ -752,24 +751,9 @@
 .guestbook-visitor-stack .guestbook-note {
   position: absolute;
   inset: var(--wall-note-top, 0) auto auto var(--wall-note-left, 0);
-  inline-size: var(--visitor-note-width, 15.5rem);
+  inline-size: var(--wall-note-width);
   margin: 0;
   --note-rest-layer: var(--visitor-layer, 30);
-  --note-paper-opacity: 98%;
-  --note-edge-ink: #1f34b8;
-  --note-edge-width: 1.85px;
-  --note-paper-shadow: drop-shadow(3px 5px 0 #3f5cd04d) drop-shadow(6px 12px 18px #182d8838);
-  --note-pad-inline: clamp(.95rem, 1.3vw, 1.25rem);
-  --note-pad-bottom: .7rem;
-  padding-block-start: 1.45rem;
-}
-
-.guestbook-visitor-stack .guestbook-note[data-note-top] {
-  --note-paper-shadow: drop-shadow(4px 7px 0 #3552c855) drop-shadow(8px 16px 24px #14288042);
-}
-
-.guestbook-visitor-stack .guestbook-note .note-message {
-  font-size: clamp(.9rem, 1.04vw, 1.04rem);
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -1128,8 +1112,7 @@
   .guestbook-brand .site-stamps { --stamp-size: clamp(1.25rem, 5.6vw, 2rem); }
   body .guestbook-topbar .nav-tab { padding-inline: .6rem .75rem; }
   .guestbook { padding-block-end: 5rem; }
-  .guestbook-wall, .guestbook-underlay { --note-min: clamp(8rem, 39vw, 10.55rem); }
-  .guestbook-visitor-stack { --note-min: clamp(9.5rem, 48vw, 14rem); }
+  .guestbook-wall, .guestbook-underlay, .guestbook-visitor-stack { --note-min: clamp(8rem, 39vw, 10.55rem); }
   .guestbook-note { padding-block-start: 1.25rem; }
   .owner-note { inline-size: min(15.5rem, calc(100vw - 2rem)); }
 }

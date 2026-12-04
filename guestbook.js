@@ -244,17 +244,15 @@
     return hash;
   }
 
-  function arrangeVisitors({ width, inset }) {
+  function arrangeVisitors({ width, inset, noteWidth }) {
     const cards = [...visitorWall.children];
     if (!cards.length) {
       visitorWall.removeAttribute('data-arranged');
       return 0;
     }
     visitorWall.setAttribute('data-arranged', '');
-    const visitorWidth = width < 600
-      ? Math.min(276, Math.max(200, width - 36))
-      : Math.min(286, Math.max(216, width * 0.21));
-    visitorWall.style.setProperty('--visitor-note-width', `${visitorWidth}px`);
+    const visitorWidth = noteWidth;
+    visitorWall.style.setProperty('--wall-note-width', `${visitorWidth}px`);
 
     const heights = cards.map(card => card.offsetHeight);
     let bottom = 0;
@@ -291,8 +289,8 @@
       width < 600 ? 24 : 44,
       Math.min(width < 600 ? 110 : 210, (firstScreenHeight - topHeight) * 0.38)
     ));
-    const maxSpreadX = width < 600 ? Math.min(24, Math.max(8, (width - visitorWidth) * 0.36)) : Math.min(54, width * 0.045);
-    const maxSpreadY = width < 600 ? 22 : 34;
+    const maxSpreadX = width < 600 ? Math.min(24, Math.max(8, noteWidth * 0.16)) : Math.min(44, noteWidth * 0.24);
+    const maxSpreadY = width < 600 ? 18 : 26;
 
     for (const [ageIndex, card] of cards.entries()) {
       let dx = 0;
@@ -350,7 +348,7 @@
       card.style.setProperty('--wall-note-top', `${top}px`);
     });
 
-    const visitorBottom = arrangeVisitors({ width, inset });
+    const visitorBottom = arrangeVisitors({ width, inset, noteWidth });
     wall.style.setProperty('--wall-height', `${Math.max(bottom, visitorBottom) + 24}px`);
 
     if (notePositions.size) {
