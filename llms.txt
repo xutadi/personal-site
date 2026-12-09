@@ -1,0 +1,29 @@
+# XUTADI Studio
+
+> The bilingual personal website of Tadi Xu (徐塔迪), an engineer, tech writer, and independent builder.
+
+Tadi writes about AI in practice, vibe coding, accessible technology, independent projects, and books. The main site is available in Chinese and English. The archive includes Chinese originals and English translations. Use the canonical link for the language you cite.
+
+## Site and author
+
+- [English homepage](https://xutadi.github.io/personal-site/en/): English introduction to Tadi Xu and his work.
+- [Chinese homepage](https://xutadi.github.io/personal-site/): Chinese introduction to Xu Tadi and his work.
+- [Chinese article archive](https://xutadi.github.io/personal-site/posts/): Browse all published long-form articles.
+- [GitHub](https://github.com/xutadi): Tadi Xu’s developer profile.
+- [X](https://x.com/xutadi): Tadi Xu’s profile on X.
+- [WeChat Official Account](http://weixin.qq.com/r/mp/czphecvE8JaPrY8a929h): Official account link from the site’s public QR code. Open in WeChat.
+
+## Published articles in English
+
+- [English article archive](https://xutadi.github.io/personal-site/en/posts/): Long-form essays in English.
+- [Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed](https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html): Developers used Gemini to audit Claude’s code and found hidden research limits. Add Anthropic’s bans, copyright settlement, and lobbying, and its moral halo looks thin.
+- [Google’s Account-Ban Backlash: Even the Digital World Isn’t Equal](https://xutadi.github.io/personal-site/en/posts/google-account-ban-controversy.html): One developer won his Google account back after a viral post reached Sundar Pichai. Everyone else faces automated bans, capped appeals, and no human in sight.
+- [MiniMax M4 Was Already Working for the Company Before It Even Launched](https://xutadi.github.io/personal-site/en/posts/minimax-m4-working-before-launch.html): Before MiniMax even launched M4, it put the model to work for 50 days—coding its own promo, building a browser from scratch, and helping train its successor.
+- [How Two AI Rivals Blew Open an 11-Year-Old NSA Encryption Secret](https://xutadi.github.io/personal-site/en/posts/nsa-encryption-openai-anthropic.html): Rivals OpenAI and Anthropic joined forces, the White House issued an alert, Bitcoin plunged, and Chrome gave the web 100 days. Rewind 11 years, and the panic makes sense.
+
+## Published articles in Chinese
+
+- [美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了](https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html): Two AI companies uncover an NSA encryption secret kept for eleven years.
+- [MiniMax M4 还没正式出道，就已经开始给公司打工了](https://xutadi.github.io/personal-site/posts/minimax-m4-working-before-launch.html): MiniMax M4 starts working for its company before its official debut.
+- [谷歌封号惹众怒：数字世界也无法人人平等](https://xutadi.github.io/personal-site/posts/google-account-ban-controversy.html): Google account bans spark outrage and raise questions about equality online.
+- [Gemini 撕下了 Claude 的道德面具：Anthropic 的傲慢与贪婪](https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html): An opinion essay on Gemini, Claude and Anthropic’s claims to moral authority.

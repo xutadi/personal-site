@@ -70,6 +70,28 @@ export default {
         url.pathname = '/index.html';
         return env.SITE_ASSETS.fetch(new Request(url, request));
       }
+      if (url.pathname === '/en') {
+        return Response.redirect(new URL('/en/', url), 308);
+      }
+      if (url.pathname === '/en/') {
+        url.pathname = '/en/index.html';
+        return env.SITE_ASSETS.fetch(new Request(url, request));
+      }
+      if (url.pathname === '/posts') {
+        return Response.redirect(new URL('/posts/', url), 308);
+      }
+      if (url.pathname === '/posts/') {
+        url.pathname = '/posts/index.html';
+        return env.SITE_ASSETS.fetch(new Request(url, request));
+      }
+      if (url.pathname === '/en/posts') {
+        url.pathname = '/en/posts/';
+        return Response.redirect(url, 308);
+      }
+      if (url.pathname === '/en/posts/') {
+        url.pathname = '/en/posts/index.html';
+        return env.SITE_ASSETS.fetch(new Request(url, request));
+      }
       return env.SITE_ASSETS.fetch(request);
     }
 

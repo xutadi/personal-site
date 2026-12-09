@@ -14,7 +14,50 @@
   const messageField = form.elements.namedItem('message');
   const nicknameField = form.elements.namedItem('nickname');
   const submit = form.querySelector('[type="submit"]');
-  const content = window.siteContent ?? {};
+  const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
+  const rawContent = window.siteContent ?? {};
+  const content = isEn && rawContent.locales?.en ? { ...rawContent, ...rawContent.locales.en } : rawContent;
+  const ui = isEn
+    ? {
+        expandOwner: 'Expand host note',
+        collapseOwner: 'Collapse host note',
+        moveNote: 'Move sticky note',
+        anonymous: 'Anonymous',
+        loadingNotes: 'Loading visitor notes…',
+        loadError: 'Unable to load visitor notes right now.',
+        loadedMore: (n) => (n ? `Loaded ${n} more ${n === 1 ? 'note' : 'notes'}.` : 'All notes shown.'),
+        retryError: 'Failed to load. Please try again.',
+        invalidMessage: 'Please enter 1–180 characters.',
+        invalidNickname: 'Nickname can be up to 24 characters.',
+        submitting: 'Posting…',
+        rateLimit: 'Too many posts—please try again in a moment.',
+        badRequest: 'Please check your message or nickname and try again.',
+        forbiddenOrigin: 'This page origin is not allowed to post notes.',
+        queued: 'Received—your note will appear after review.',
+        posted: 'Pinned to the wall! Drag the pin to move it.',
+        postedRefresh: 'Pinned to the wall—refresh to view.',
+        submitFallback: 'Could not post right now. Your text is saved—please try again shortly.',
+      }
+    : {
+        expandOwner: '展开站长便签',
+        collapseOwner: '收起站长便签',
+        moveNote: '移动便签',
+        anonymous: '匿名访客',
+        loadingNotes: '正在加载访客留言…',
+        loadError: '暂时无法加载访客留言。',
+        loadedMore: (n) => (n ? `已加载 ${n} 张便签。` : '已显示全部留言。'),
+        retryError: '加载失败，请再试一次。',
+        invalidMessage: '请输入 1–180 字的留言。',
+        invalidNickname: '昵称最多 24 字。',
+        submitting: '正在提交…',
+        rateLimit: '提交得有点频繁，请稍后再试。',
+        badRequest: '留言内容或昵称不符合要求，请检查后再试。',
+        forbiddenOrigin: '当前访问地址未获得留言权限，请联系站长检查配置。',
+        queued: '已收到，审核后上墙。',
+        posted: '已贴上留言墙！拖动图钉可挪动便签。',
+        postedRefresh: '已贴上留言墙，请刷新查看。',
+        submitFallback: '暂时无法提交，内容已保留。请稍后再试。',
+      };
   const colors = ['yellow', 'blue', 'cream'];
   const drawings = ['camera', 'sprout', 'heart', 'coffee', 'fold', 'glasses', 'spark', 'cloud', 'mouse', 'clip', 'pencil', 'book'];
   const exampleDrawings = ['glasses', 'pencil', 'sprout', 'mouse', 'spark', 'camera', 'fold', null, null, null, null, 'book'];
@@ -64,7 +107,7 @@
     owner.toggleAttribute('data-collapsed', collapsed);
     ownerBody.inert = collapsed;
     ownerToggle.setAttribute('aria-expanded', String(!collapsed));
-    ownerToggle.setAttribute('aria-label', collapsed ? '展开站长便签' : '收起站长便签');
+    ownerToggle.setAttribute('aria-label', collapsed ? ui.expandOwner : ui.collapseOwner);
   }
 
   if (content.guestbookOwnerNote?.message) ownerBody.querySelector('p').textContent = content.guestbookOwnerNote.message;
@@ -113,7 +156,7 @@
     item.append(paper, grip);
     if (note.message) {
       grip.type = 'button';
-      grip.setAttribute('aria-label', '移动便签');
+      grip.setAttribute('aria-label', ui.moveNote);
       grip.setAttribute('aria-describedby', 'note-move-help');
       const message = document.createElement('p');
       message.className = 'note-message';
@@ -130,7 +173,7 @@
     if (visitor) {
       const signature = document.createElement('span');
       signature.className = 'guestbook-signature';
-      signature.textContent = note.nickname || '匿名访客';
+      signature.textContent = note.nickname || ui.anonymous;
       footer.append(signature);
     }
     const date = document.createElement('time');
@@ -466,7 +509,7 @@
   async function loadWall() {
     retry.disabled = true;
     visitorWall.setAttribute('aria-busy', 'true');
-    status.textContent = '正在加载访客留言…';
+    status.textContent = ui.loadingNotes;
     try {
       const page = await loadNotes();
       approved.splice(0, approved.length, ...page.notes);
@@ -476,7 +519,7 @@
       status.textContent = '';
     } catch {
       retry.hidden = false;
-      status.textContent = '暂时无法加载访客留言。';
+      status.textContent = ui.loadError;
     } finally {
       retry.disabled = false;
       visitorWall.setAttribute('aria-busy', 'false');
@@ -495,9 +538,9 @@
       approved.push(...added);
       nextCursor = page.nextCursor;
       showWall(true);
-      status.textContent = added.length ? `已加载 ${added.length} 张便签。` : '已显示全部留言。';
+      status.textContent = ui.loadedMore(added.length);
     } catch {
-      status.textContent = '加载失败，请再试一次。';
+      status.textContent = ui.retryError;
     } finally {
       more.disabled = false;
       visitorWall.setAttribute('aria-busy', 'false');
@@ -520,8 +563,8 @@
     event.preventDefault();
     const message = messageField.value.trim();
     const nickname = nicknameField.value.trim();
-    if (!message || [...message].length > 180) messageField.setCustomValidity('请输入 1–180 字的留言。');
-    if ([...nickname].length > 24) nicknameField.setCustomValidity('昵称最多 24 字。');
+    if (!message || [...message].length > 180) messageField.setCustomValidity(ui.invalidMessage);
+    if ([...nickname].length > 24) nicknameField.setCustomValidity(ui.invalidNickname);
     if (!form.reportValidity()) return;
 
     submissionId ??= Array.from(crypto.getRandomValues(new Uint8Array(16)),
@@ -530,7 +573,7 @@
     submit.disabled = true;
     const fields = [...form.querySelectorAll('input, textarea')];
     for (const field of fields) field.disabled = true;
-    result.textContent = '正在提交…';
+    result.textContent = ui.submitting;
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -539,17 +582,17 @@
         signal: AbortSignal.timeout(requestTimeoutMs),
       });
       if (response.status === 429) {
-        result.textContent = '提交得有点频繁，请稍后再试。';
+        result.textContent = ui.rateLimit;
       } else if (response.status === 400) {
-        result.textContent = '留言内容或昵称不符合要求，请检查后再试。';
+        result.textContent = ui.badRequest;
       } else if (response.status === 403) {
-        result.textContent = '当前访问地址未获得留言权限，请联系站长检查配置。';
+        result.textContent = ui.forbiddenOrigin;
       } else if (response.status === 202) {
         form.reset();
         submissionId = undefined;
         result.textContent = '';
         dialog.close();
-        submissionStatus.textContent = '已收到，审核后上墙。';
+        submissionStatus.textContent = ui.queued;
       } else if (!response.ok) {
         throw new Error('Failed to submit note');
       } else {
@@ -566,19 +609,19 @@
           newestNoteId = payload.note.id;
           showWall(true);
           newestNoteId = null;
-          submissionStatus.textContent = '已贴上留言墙！拖动图钉可挪动便签。';
+          submissionStatus.textContent = ui.posted;
           const freshCard = visitorWall.querySelector('[data-note-top]');
           if (freshCard) {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             freshCard.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
           }
         } else {
-          submissionStatus.textContent = '已贴上留言墙，请刷新查看。';
+          submissionStatus.textContent = ui.postedRefresh;
           await loadWall();
         }
       }
     } catch {
-      result.textContent = '暂时无法提交，内容已保留。请稍后再试。';
+      result.textContent = ui.submitFallback;
     } finally {
       submit.disabled = false;
       for (const field of fields) field.disabled = false;

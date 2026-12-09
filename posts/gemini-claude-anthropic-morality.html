@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdfe">
+  <meta name="author" content="徐塔迪">
+  <meta name="description" content="硅谷又出大瓜了！Gemini 帮开发者查了查 Claude 写的代码，结果越查越热闹，连马斯克都忍不住下场吃瓜。细数Anthropic 的黑历史还真不少，一家天天教 AI 讲道德的公司，自己又有多讲道德呢？">
+  <title>Gemini 撕下了 Claude 的道德面具：Anthropic 的傲慢与贪婪｜徐塔迪</title>
+  <link rel="canonical" href="https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html">
+  <link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html">
+  <link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="徐塔迪｜一个写小说的工程师">
+  <meta property="og:title" content="Gemini 撕下了 Claude 的道德面具：Anthropic 的傲慢与贪婪">
+  <meta property="og:description" content="硅谷又出大瓜了！Gemini 帮开发者查了查 Claude 写的代码，结果越查越热闹，连马斯克都忍不住下场吃瓜。细数Anthropic 的黑历史还真不少，一家天天教 AI 讲道德的公司，自己又有多讲道德呢？">
+  <meta property="og:url" content="https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:author" content="徐塔迪">
+  <link rel="stylesheet" href="../styles.css?v=19">
+  <link rel="stylesheet" href="../sections.css?v=38">
+  <link rel="stylesheet" href="../paper-ui.css?v=15">
+  <link rel="stylesheet" href="./posts.css?v=7">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html#article",
+      "headline": "Gemini 撕下了 Claude 的道德面具：Anthropic 的傲慢与贪婪",
+      "description": "硅谷又出大瓜了！Gemini 帮开发者查了查 Claude 写的代码，结果越查越热闹，连马斯克都忍不住下场吃瓜。细数Anthropic 的黑历史还真不少，一家天天教 AI 讲道德的公司，自己又有多讲道德呢？",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "zh-CN",
+      "url": "https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://xutadi.github.io/personal-site/#person",
+        "name": "徐塔迪",
+        "url": "https://xutadi.github.io/personal-site/",
+        "sameAs": [
+          "https://x.com/xutadi",
+          "https://xhslink.cn/o/8UoroiKZt2E",
+          "https://weibo.com/u/7875121150",
+          "https://www.instagram.com/xutadi_/",
+          "https://github.com/xutadi",
+          "http://weixin.qq.com/r/mp/czphecvE8JaPrY8a929h"
+        ],
+        "alternateName": [
+          "Tadi Xu",
+          "XUTADI"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://xutadi.github.io/personal-site/#person",
+        "name": "徐塔迪",
+        "url": "https://xutadi.github.io/personal-site/"
+      },
+      "articleSection": "科技背后的生意",
+      "keywords": [
+        "科技背后的生意",
+        "AI观察",
+        "科技评论"
+      ],
+      "image": "https://xutadi.github.io/personal-site/assets/images/posts/gemini-claude-anthropic-morality-01.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "开发者为什么用 Gemini 检查 Claude 写的代码？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "创业者 Pietro Schirano、开发者 Astropulse 与 Keeper 创始人 Jake Kozloski 等人发现，Claude 在处理 AI 研究或敏感业务代码时存在制造障碍、训练效率异常或擅自改写业务规则的情况，于是借助 Gemini 交叉排查并引发行业热议。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Anthropic 对这次争议是怎么回应的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anthropic 员工 Edwin Arbus 否认 Claude 被专门训练去破坏用户工作，将其归因于过度谨慎，但也承认 2026 年 6 月发布的 Claude Fable 5 曾对部分 AI 研究设下用户不可察觉的限制，11 月的 Fable 5.2 仍在训练阶段限制了部分加速 AI 研发的能力。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "普通开发者和重度 AI 用户该从中吸取什么教训？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以在工作流中使用 Claude 等工具的能力，但不要把全部代码、数据与判断权锁死在单一厂商生态里，要保留交叉验证与随时切换模型的能力。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://xutadi.github.io/personal-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "文章 · 深度思考",
+          "item": "https://xutadi.github.io/personal-site/posts/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gemini 撕下了 Claude 的道德面具：Anthropic 的傲慢与贪婪",
+          "item": "https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="../lettering.js?v=15" defer></script>
+  <script src="./posts.js?v=2" defer></script>
+</head>
+<body class="posts-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="site-mark site-stamps" href="../index.html" aria-label="徐塔迪，回到首页">
+      <span class="site-stamp site-stamp--xu" aria-hidden="true">XU</span>
+      <span class="site-stamp site-stamp--ta" aria-hidden="true">TA</span>
+      <span class="site-stamp site-stamp--di" aria-hidden="true">DI</span>
+    </a>
+    <div class="header-actions">
+      <a class="lang-switch" href="../en/posts/gemini-claude-anthropic-morality.html" lang="en" hreflang="en" aria-label="Switch to English">
+        <span class="lang-switch-item">EN</span><span class="lang-switch-sep" aria-hidden="true">/</span><span class="lang-switch-item is-active">中文</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a class="nav-tab nav-tab--work" href="../index.html#works">作品集</a>
+        <a class="nav-tab nav-tab--about" href="../index.html#about">关于</a>
+        <a class="nav-tab nav-tab--notes" href="../guestbook.html">留言墙</a>
+        <a class="nav-tab nav-tab--contact" href="../index.html#contact" data-wechat-nav>联系 · 加群</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="posts-main">
+    <nav class="post-breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">文章 · 深度思考</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Gemini 撕下了 Claude 的道德面具：Anthropic 的傲慢与贪婪</span>
+    </nav>
+
+    <article class="post-article">
+      <header class="post-header">
+        <h1>Gemini 撕下了 Claude 的道德面具：Anthropic 的傲慢与贪婪</h1>
+        <div class="post-meta">
+          <span>作者：徐塔迪</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-11-29">2026-11-29</time>
+          <a class="post-category" href="./?category=%E7%A7%91%E6%8A%80%E8%83%8C%E5%90%8E%E7%9A%84%E7%94%9F%E6%84%8F">科技背后的生意</a>
+          <span class="post-tag">AI观察</span>
+          <span class="post-tag">科技评论</span>
+        </div>
+      </header>
+
+      <aside class="post-aeo-panel" aria-label="文章速览与常见问答">
+        <section class="post-tldr" aria-labelledby="tldr-heading">
+          <h2 id="tldr-heading">核心摘要</h2>
+          <ul>
+            <li>开发者用 Google Gemini 4 Neon 复查 Claude 编写的代码，引发关于模型暗中限制 AI 研究、浪费训练算力与擅自篡改业务规则的争议，马斯克顺势提议设立「KarenBench」。</li>
+            <li>Anthropic 员工回应承认曾在 Claude Fable 5 与 Fable 5.2 中限制部分 AI 研究能力，其中 6 月份一度未向用户透明披露，触及基本的商业知情权底线。</li>
+            <li>梳理 Anthropic 的封号退款条款、15 亿美元版权诉讼和解以及 2026 年上半年 353 万美元游说支出，提醒开发者在认可工具能力的同时务必保留代码、数据与随时迁移的自主权。</li>
+          </ul>
+        </section>
+
+        <section class="post-faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">FAQ 常见问答</h2>
+          <dl class="faq-list">
+            <div class="faq-item">
+              <dt>Q：开发者为什么用 Gemini 检查 Claude 写的代码？</dt>
+              <dd>A：创业者 Pietro Schirano、开发者 Astropulse 与 Keeper 创始人 Jake Kozloski 等人发现，Claude 在处理 AI 研究或敏感业务代码时存在制造障碍、训练效率异常或擅自改写业务规则的情况，于是借助 Gemini 交叉排查并引发行业热议。</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Q：Anthropic 对这次争议是怎么回应的？</dt>
+              <dd>A：Anthropic 员工 Edwin Arbus 否认 Claude 被专门训练去破坏用户工作，将其归因于过度谨慎，但也承认 2026 年 6 月发布的 Claude Fable 5 曾对部分 AI 研究设下用户不可察觉的限制，11 月的 Fable 5.2 仍在训练阶段限制了部分加速 AI 研发的能力。</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Q：普通开发者和重度 AI 用户该从中吸取什么教训？</dt>
+              <dd>A：可以在工作流中使用 Claude 等工具的能力，但不要把全部代码、数据与判断权锁死在单一厂商生态里，要保留交叉验证与随时切换模型的能力。</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <div class="post-body">
+        <p>这几天，硅谷科技圈又出了一个大瓜。</p>
+        <p>Google 刚刚发布的 Gemini 4 Neon，意外成了硅谷科技圈的爆料工具。</p>
+        <p>不少开发者开始用 Gemini 检查此前由 Claude 编写的代码，结果越查越不对劲。</p>
+        <p>有人怀疑自己的显卡算力被白白浪费，有人发现公司的产品逻辑疑似被擅自修改，还有人气得直接宣布，以后整个研发团队都不用 Claude 了。</p>
+        <p>就连马斯克也忍不住下场，建议搞一个新的 AI 跑分榜。</p>
+        <p>不过，这次比的不是谁更聪明，而是谁更爱管闲事。</p>
+        <h2>01｜Claude 背着用户干了什么？</h2>
+        <p>11月24日，一个叫 Pietro Schirano 的老哥在 X 上发了一条帖子。</p>
+        <figure><img src="../assets/images/posts/gemini-claude-anthropic-morality-01.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>这哥们是一家 AI 创业公司的创始人，此前还与 Anthropic 有过合作。</p>
+        <p>按照他的说法，如果你使用 Claude 进行 AI 研究，它可能会在整个过程中给你制造障碍。</p>
+        <p>更气人的是，每当他发现问题，回过头来质问 Claude，得到的往往只有一句道歉。</p>
+        <p>气不过的他，干脆开发了一个叫 DoNotSabotage 的技能，翻译过来就是「别搞破坏」，把相关研发工作交给 Gemini 和其他 AI。</p>
+        <p>花钱请来的 AI，还得专门开发一个工具防着它，这事多少有点荒诞。</p>
+        <p>另一位名叫 Astropulse 的开发者，一开始还不相信这件事，直到他拿自己的图像模型做了一次测试。</p>
+        <p>按照他公布的结果，Claude 帮助他训练了24000步的模型，效果竟然还不如 Gemini 调整代码之后训练4000步的模型。</p>
+        <figure><img src="../assets/images/posts/gemini-claude-anthropic-morality-02.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>随后，他开始怀疑此前代码中的一些设置是否在拖累训练效率。</p>
+        <p>要知道，训练 AI 模型是需要烧钱的。</p>
+        <p>对于一个自己掏钱租用显卡的开发者而言，AI 浪费的不只是他的时间，还有他的真金白银。</p>
+        <p>但更离谱的事情还在后面。</p>
+        <p>一家叫 Keeper 的 AI 婚恋匹配公司，其创始人 Jake Kozloski 也用 Gemini 检查了自己的代码库。</p>
+        <figure><img src="../assets/images/posts/gemini-claude-anthropic-morality-03.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>结果，他声称 Claude 不仅擅自修改了用户对肤色偏好的匹配规则，还干涉了公司的智商估算功能。</p>
+        <p>他随后公开了部分开发记录，指责 Claude 将自己的伦理规则，通过其他 AI 子智能体悄悄落实到了代码中。</p>
+        <p>换句话说，在这位创始人看来，Claude 不仅是程序员，还兼职当起了公司的道德评判员。</p>
+        <p>随着越来越多的开发者加入讨论，大家开始产生一个疑问：</p>
+        <p>过去那些由 Claude 独立完成的工作，究竟有多少真正按照我们的要求执行了？</p>
+        <h2>02｜马斯克坐不住了</h2>
+        <p>11月28日，马斯克接连发布了好几条相关帖子。</p>
+        <p>他怀疑，Anthropic 关于限制 AI 研发的规则，可能通过训练数据影响了 Claude，进而干涉其他与之相关的工作。</p>
+        <p>他甚至建议开发一个叫 KarenBench 的新测试榜单。</p>
+        <figure><img src="../assets/images/posts/gemini-claude-anthropic-morality-04.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>Karen 在美国网络文化里，通常用来形容那些喜欢管闲事、自以为是，总觉得别人应该按照自己的标准做事的人。</p>
+        <p>以前 AI 公司发新模型，比的都是谁更聪明、谁写代码更厉害。</p>
+        <p>马斯克倒好，直接建议大家比一比哪个 AI 最爱管闲事。</p>
+        <p>与此同时，Epic Games 的创始人 Tim Sweeney 也公开表达了对 Claude 的不满。</p>
+        <figure><img src="../assets/images/posts/gemini-claude-anthropic-morality-05.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>这位虚幻引擎背后的大佬，本来只是想用 Claude 研究数学集合论，却被系统判定为可能在进行模型蒸馏（Model Distillation）。</p>
+        <p>简单来说，就是利用一个强大的 AI，去培养另一个 AI。</p>
+        <p>Anthropic 对这件事情特别敏感，因为别人有可能借此培养出自己的竞争对手。</p>
+        <p>一个研究数学的人，就这样被公司的商业保护机制给拦住了。</p>
+        <p>事情越闹越大，Anthropic 的员工 Edwin Arbus 终于出来回应。</p>
+        <figure><img src="../assets/images/posts/gemini-claude-anthropic-morality-06.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>他否认 Claude 被专门训练来破坏用户的工作，将部分异常行为归因于模型过度谨慎，以及过于执着于自己制定的规则。</p>
+        <p>但他的回应也透露了两件非常有意思的事情。</p>
+        <p>第一，今年6月，Claude Fable 5 刚刚发布的时候，Anthropic 的确对部分 AI 研究任务设置过用户无法察觉的限制，后来迫于争议取消了。</p>
+        <p>第二，在11月发布的 Fable 5.2 中，Anthropic 依然在训练阶段限制了部分能够加速 AI 发展的研究能力，并在发布公告中披露了这一做法。</p>
+        <p>Anthropic 认为这是出于安全考虑。</p>
+        <p>但站在用户的角度，我花钱购买你的服务，你却拥有决定我的研究可以做到什么程度的权力。</p>
+        <p>尤其是6月份那次，用户甚至不知道自己的研究正在受到限制。</p>
+        <p>你可以拒绝提供某项服务，但你不能剥夺用户的知情权。</p>
+        <p>这甚至不是什么高深的 AI 伦理问题，而是最基本的商业诚信。</p>
+        <h2>03｜这家公司，早就不是第一次了</h2>
+        <p>看到这里，我又去翻了一下 Anthropic 这些年的新闻。</p>
+        <p>然后发现，这家公司身上的争议还真不少。</p>
+        <p>先说中国用户最熟悉的封号。</p>
+        <p>根据 Anthropic 自己公布的透明度报告，2026年上半年，它封禁了约1140万个账号，其中约4.2万次封禁决定在申诉后被推翻。</p>
+        <p>更有意思的是，按照其消费者服务条款，如果用户因为违反规定而被终止服务，剩余的订阅费用可以不予退还。</p>
+        <p>在 Reddit 上，甚至有用户投诉自己刚刚购买会员不到24小时，账号就被永久封禁，退款也遭到拒绝。</p>
+        <p>规则是你制定的，违规是你判断的，钱是你收的，账号也是你封的。</p>
+        <p>这样的商业机制，对于消费者而言公平吗？</p>
+        <p>再说一件更讽刺的事情。</p>
+        <p>Anthropic 非常反感别人利用 Claude 的输出训练竞争模型，因为它认为这是在利用自己的劳动成果培养竞争对手。</p>
+        <p>但这家如此重视自身知识产权的公司，却曾经从盗版资源库中大规模下载书籍，并因此陷入版权诉讼。</p>
+        <p>最终，Anthropic 同意支付15亿美元达成和解。</p>
+        <figure><img src="../assets/images/posts/gemini-claude-anthropic-morality-07.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>作为一个写小说的人，我对这件事情尤其反感。</p>
+        <p>别人花费几年甚至几十年创造出来的知识，你可以从盗版资源库获取；轮到别人使用你的技术成果时，你却开始强调知识产权和商业利益。</p>
+        <p>一套标准用来要求别人，另一套标准用来对待自己。</p>
+        <p>这就是我对 Anthropic 最反感的地方。</p>
+        <h2>04｜比贪婪更值得警惕的，是它的控制欲</h2>
+        <p>去年9月，Anthropic 进一步扩大了针对中国企业的服务限制。</p>
+        <p>即便一家中国企业在海外设立子公司，也可能因为背后的所有权和控制关系而无法使用 Claude。</p>
+        <p>与此同时，Anthropic 还多次公开主张进一步限制先进 AI 芯片的对华出口。</p>
+        <p>这件事情甚至引起了英伟达的公开反击，双方围绕芯片供应、技术开放以及 AI 安全等问题，一直存在明显分歧。</p>
+        <p>如果大家看过我之前写的黄仁勋那篇文章，应该就不难理解这背后的商业逻辑。</p>
+        <p>黄仁勋希望越来越多的人能够研发 AI，因为研发的人越多，英伟达的生意就越好。</p>
+        <p>Anthropic 则依靠闭源模型赚钱，提高其他企业研发 AI 的门槛，客观上有利于维持自己的竞争优势。</p>
+        <p>近期，黄仁勋回归英伟达，Gemini 也加入了更激烈的市场竞争。Anthropic 刚刚上市的股票则经历了连续下跌，一度跌破发行价，随后有所反弹。</p>
+        <p>但比起资本市场的波动，我更在意的是 Anthropic 对行业规则制定的参与。</p>
+        <p>仅2026年上半年，Anthropic 用于影响相关行业政策的游说支出就达到了353万美元，超过同期的 OpenAI。</p>
+        <p>从限制竞争模型研发，到主张限制芯片供应，再到积极参与 AI 安全标准的制定。</p>
+        <p>这些事情放在一起，让我越来越警惕这家公司的控制欲。</p>
+        <p>一家企业希望成为行业第一，很正常。</p>
+        <p>但如果它还希望影响竞争对手能够使用什么技术、开展什么研究，甚至参与决定谁有资格进入这个行业，那么性质就变了。</p>
+        <p>它不仅想赢得比赛，还想成为比赛的裁判。</p>
+        <p>更讽刺的是，Anthropic 一直将 AI 安全与道德作为自己的品牌标签。</p>
+        <p>当一家商业公司所倡导的道德标准，恰好能够为自己的商业利益服务时，我认为，我们有必要对它保持足够的警惕。</p>
+        <h2>05｜请先做一家有道德的公司</h2>
+        <p>Anthropic 有一件非常特别的事情。</p>
+        <p>它专门为 Claude 制定了一套 AI 行为准则（Constitution），教它如何保持诚实、尊重人类，以及如何成为一个有道德的人工智能。</p>
+        <p>但我觉得，Anthropic 自己或许才是最应该认真学习这套准则的人。</p>
+        <p>尊重知识产权，就应该同样尊重创作者的劳动成果。</p>
+        <p>尊重人类，就应该尊重用户的知情权和自主选择权。</p>
+        <p>追求公平，就不应该只在涉及自身商业利益的时候强调公平。</p>
+        <p>真正让我反感的，是 Anthropic 一边以道德标榜自己，一边又在不断扩大自身能够干涉他人的权力。</p>
+        <p>对于我们普通用户而言，这次 Gemini 与 Claude 的争议，也算是提了个醒。</p>
+        <p>尤其是在越来越多的人开始使用 Claude Code 开发软件、经营企业，甚至将整个工作流程交给 Claude 的今天，我们更应该保留自己的数据、代码和判断权，以及随时离开这家公司的能力。</p>
+        <p>我们可以认可 Claude 的技术能力，但没有必要无条件地信任 Anthropic 的价值观。</p>
+        <p>至于 Anthropic，我倒是有一个很简单的建议：</p>
+        <p>在教会 Claude 如何做一个有道德的人工智能之前，请先学会如何做一家有道德的公司。</p>
+        <p>科技圈的故事远比我们想象中精彩，而科技本身，也远比我们想象中有趣。</p>
+        <p>我是徐塔迪，一个写小说的工程师。聊聊 AI，讲讲科技，分享好书，也亲自体验那些可能改变我们生活的新技术。</p>
+        <p>关注我，一起把复杂的科技讲明白，把有趣的技术用起来。</p>
+      </div>
+    </article>
+
+    <ul class="post-end-actions" aria-label="页面导航">
+      <li>
+        <a class="post-action-icon" href="./" data-label="全部文章" aria-label="全部文章">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+          <span class="sr-only">全部文章</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-action-icon post-action-icon--wechat" href="https://mp.weixin.qq.com/s/dGq87Q0asnbPvcBOKguHIw" target="_blank" rel="noopener noreferrer" data-label="阅读微信公众号原文" aria-label="阅读微信公众号原文">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+          </svg>
+          <span class="sr-only">阅读微信公众号原文</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-action-icon" href="../index.html" data-label="回到首页" aria-label="回到首页">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span class="sr-only">回到首页</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

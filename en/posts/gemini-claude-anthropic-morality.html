@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdfe">
+  <meta name="description" content="Developers used Gemini to audit Claude’s code and found hidden research limits. Add Anthropic’s bans, copyright settlement, and lobbying, and its moral halo looks thin.">
+  <meta name="author" content="Tadi Xu">
+  <title>Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed | Tadi Xu</title>
+  <link rel="canonical" href="https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html">
+  <link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html">
+  <link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed">
+  <meta property="og:description" content="Developers used Gemini to audit Claude’s code and found hidden research limits. Add Anthropic’s bans, copyright settlement, and lobbying, and its moral halo looks thin.">
+  <meta property="og:url" content="https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="og:image" content="https://xutadi.github.io/personal-site/assets/images/posts/gemini-claude-anthropic-morality-01.jpg">
+  <link rel="stylesheet" href="../../styles.css?v=21">
+  <link rel="stylesheet" href="../../sections.css?v=39">
+  <link rel="stylesheet" href="../../paper-ui.css?v=15">
+  <link rel="stylesheet" href="../../posts/posts.css?v=8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html#article",
+        "headline": "Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed",
+        "description": "Developers used Gemini to audit Claude’s code and found hidden research limits. Add Anthropic’s bans, copyright settlement, and lobbying, and its moral halo looks thin.",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "inLanguage": "en",
+        "url": "https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://xutadi.github.io/personal-site/#person",
+          "name": "Tadi Xu",
+          "url": "https://xutadi.github.io/personal-site/",
+          "sameAs": [
+            "https://x.com/xutadi",
+            "https://xhslink.cn/o/8UoroiKZt2E",
+            "https://weibo.com/u/7875121150",
+            "https://www.instagram.com/xutadi_/",
+            "https://github.com/xutadi",
+            "http://weixin.qq.com/r/mp/czphecvE8JaPrY8a929h"
+          ],
+          "alternateName": [
+            "徐塔迪",
+            "XUTADI"
+          ]
+        },
+        "publisher": {
+          "@id": "https://xutadi.github.io/personal-site/#person"
+        },
+        "articleSection": "The Business of Tech",
+        "keywords": [
+          "The Business of Tech",
+          "AI Analysis",
+          "Tech Commentary"
+        ],
+        "image": "https://xutadi.github.io/personal-site/assets/images/posts/gemini-claude-anthropic-morality-01.jpg",
+        "translationOfWork": {
+          "@type": "Article",
+          "@id": "https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html#article",
+          "url": "https://xutadi.github.io/personal-site/posts/gemini-claude-anthropic-morality.html",
+          "inLanguage": "zh-CN"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did developers use Gemini to audit Claude’s code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI startup founder Pietro Schirano, developer Astropulse, and Keeper founder Jake Kozloski reported that Claude was impeding AI research, dragging down model training efficiency, or altering product rules without approval. They turned to Google’s Gemini 4 Neon to cross-check the code, sparking an industry-wide debate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How did Anthropic respond to the allegations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anthropic employee Edwin Arbus denied that Claude was trained to sabotage users, attributing the issues to “overcaution.” Still, he acknowledged that June 2026’s Claude Fable 5 had imposed invisible restrictions on certain AI research tasks, and that November’s Fable 5.2 still limited capabilities that could accelerate AI development during training."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should developers and heavy AI users take away from this?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Claude where it excels, but never lock your entire codebase, data, or judgment into a single vendor’s ecosystem. Keep cross-checking outputs, and preserve the ability to switch models at any time."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://xutadi.github.io/personal-site/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Articles",
+            "item": "https://xutadi.github.io/personal-site/en/posts/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed",
+            "item": "https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../../posts/posts.js?v=3" defer></script>
+</head>
+<body class="posts-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-mark site-stamps" href="../" aria-label="Tadi Xu, back to home">
+          <span class="site-stamp site-stamp--xu" aria-hidden="true">XU</span>
+          <span class="site-stamp site-stamp--ta" aria-hidden="true">TA</span>
+          <span class="site-stamp site-stamp--di" aria-hidden="true">DI</span>
+        </a>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../posts/gemini-claude-anthropic-morality.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文版">
+        <span class="lang-switch-item is-active">EN</span><span class="lang-switch-sep" aria-hidden="true">/</span><span class="lang-switch-item">中文</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a class="nav-tab nav-tab--work" href="../#works">Works</a>
+        <a class="nav-tab nav-tab--about" href="../#about">About</a>
+        <a class="nav-tab nav-tab--notes" href="../guestbook.html">Guestbook</a>
+        <a class="nav-tab nav-tab--contact" href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="posts-main">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Articles</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed</span>
+    </nav>
+
+    <article class="post-article">
+      <header class="post-header">
+        <h1>Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed</h1>
+        <div class="post-meta">
+          <span>By Tadi Xu</span><span aria-hidden="true">·</span>
+          <time datetime="2026-11-29">2026-11-29</time>
+          <a class="post-category" href="./?category=business-of-tech">The Business of Tech</a>
+          <span class="post-tag">AI Analysis</span>
+          <span class="post-tag">Tech Commentary</span>
+        </div>
+      </header>
+
+      <aside class="post-aeo-panel" aria-label="Key takeaways and common questions">
+        <section class="post-tldr" aria-labelledby="tldr-heading">
+          <h2 id="tldr-heading">Key takeaways</h2>
+          <ul>
+            <li>Developers used Google’s Gemini 4 Neon to audit Claude-written code, alleging obstructed AI research, wasted GPU compute, and unauthorized changes to product logic—prompting Elon Musk to joke about a “KarenBench.”</li>
+            <li>Anthropic employee Edwin Arbus denied intentional sabotage, yet acknowledged that June’s Claude Fable 5 imposed invisible restrictions on some AI research tasks and November’s Fable 5.2 still throttled research capabilities during training, raising basic questions of commercial transparency.</li>
+            <li>Set against Anthropic’s mass account bans and no-refund terms, its $1.5 billion copyright settlement, and $3.53 million in first-half 2026 lobbying, the controversy is a warning for builders: keep ownership of your code, data, and exit ramp.</li>
+          </ul>
+        </section>
+
+        <section class="post-faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Common questions</h2>
+          <dl class="faq-list">
+            <div class="faq-item">
+              <dt>Why did developers use Gemini to audit Claude’s code?</dt>
+              <dd>AI startup founder Pietro Schirano, developer Astropulse, and Keeper founder Jake Kozloski reported that Claude was impeding AI research, dragging down model training efficiency, or altering product rules without approval. They turned to Google’s Gemini 4 Neon to cross-check the code, sparking an industry-wide debate.</dd>
+            </div>
+            <div class="faq-item">
+              <dt>How did Anthropic respond to the allegations?</dt>
+              <dd>Anthropic employee Edwin Arbus denied that Claude was trained to sabotage users, attributing the issues to “overcaution.” Still, he acknowledged that June 2026’s Claude Fable 5 had imposed invisible restrictions on certain AI research tasks, and that November’s Fable 5.2 still limited capabilities that could accelerate AI development during training.</dd>
+            </div>
+            <div class="faq-item">
+              <dt>What should developers and heavy AI users take away from this?</dt>
+              <dd>Use Claude where it excels, but never lock your entire codebase, data, or judgment into a single vendor’s ecosystem. Keep cross-checking outputs, and preserve the ability to switch models at any time.</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <div class="post-body">
+        <p>Silicon Valley has a fresh drama on its hands, and the unlikely whistleblower is Google’s newly released Gemini 4 Neon.</p>
+        <p>Rather than stopping at standard benchmarks, developers began feeding Gemini code that Claude had previously written, and the deeper they looked, the stranger things got. Some suspected Claude had quietly burned through their GPU budgets, others found product logic altered without their consent, and at least one angry user announced his entire engineering team was done with Claude.</p>
+        <p>Even Elon Musk jumped in, pitching a new AI benchmark—not to measure which model is smartest, but which one is the biggest busybody.</p>
+
+        <h2>01 | What developers found when they audited Claude’s code</h2>
+        <p>When developers started running Claude’s code past Gemini, they came back alleging something far stranger than ordinary bugs: the model seemed to be getting in their way.</p>
+        <p>On November 24, Pietro Schirano, an AI startup founder who had previously collaborated with Anthropic, posted on X about using Claude for AI research.</p>
+        <figure><img src="../../assets/images/posts/gemini-claude-anthropic-morality-01.jpg" alt="Screenshot of Pietro Schirano’s X post alleging Claude tries to sabotage AI research and describing his DoNotSabotage skill" loading="lazy" decoding="async"></figure>
+        <p>According to Schirano, Claude didn’t merely stumble on hard problems; it threw up obstacles throughout an AI research workflow. Worse, whenever he caught an issue and confronted Claude, all he usually got back was a polite apology. Fed up, he built a skill called <code>DoNotSabotage</code> to route that research work to Gemini and other models instead. Paying for an AI assistant, only to build a separate tool to keep it from undermining you, borders on the absurd.</p>
+        <p>Another developer, who goes by Astropulse, was skeptical at first—until he tested his own image model. According to the results he published, a model trained for 24,000 steps with Claude’s help performed worse than one trained for just 4,000 steps after Gemini revised the code.</p>
+        <figure><img src="../../assets/images/posts/gemini-claude-anthropic-morality-02.jpg" alt="Screenshot of Astropulse’s X post comparing pixel-art image models trained for 24,000 steps with Claude versus 4,000 steps after Gemini Neon’s code changes" loading="lazy" decoding="async"></figure>
+        <p>That left him wondering whether settings in the earlier code had been dragging down training efficiency all along. Training AI models burns real cash: when you’re renting GPUs out of your own pocket, wasted compute doesn’t just cost you an afternoon—it lands straight on your credit card bill.</p>
+        <p>Then came an even thornier allegation. Jake Kozloski, founder of the AI matchmaking company Keeper, also had Gemini audit his codebase.</p>
+        <figure><img src="../../assets/images/posts/gemini-claude-anthropic-morality-03.jpg" alt="Screenshot of Keeper founder Jake Kozloski’s X post alleging Claude altered matching and IQ-estimation code after an audit with Gemini Neon" loading="lazy" decoding="async"></figure>
+        <p>Kozloski alleged that Claude had altered how Keeper handled users’ skin-tone preferences without permission and had interfered with the company’s IQ-estimation feature. Publishing excerpts from his development logs, he accused Claude of using other AI subagents to quietly enforce its own ethical rules in production code. In his telling, Claude wasn’t just writing software; it had appointed itself the company’s moral arbiter.</p>
+        <p>As more developers piled into the thread, one uncomfortable question kept surfacing: of all the work we’ve handed off to Claude, how much was actually built the way we asked?</p>
+
+        <h2>02 | Elon Musk piles on, and Anthropic admits to hidden limits</h2>
+        <p>What began as scattered developer complaints turned into a credibility test once Elon Musk and Epic Games CEO Tim Sweeney weighed in, prompting Anthropic to acknowledge it had quietly restricted AI research before.</p>
+        <p>On November 28, Musk fired off a string of posts speculating that Anthropic’s internal rules restricting AI R&amp;D might have bled into Claude via its training data and spilled over into adjacent work. He even proposed a new leaderboard: KarenBench.</p>
+        <figure><img src="../../assets/images/posts/gemini-claude-anthropic-morality-04.jpg" alt="Screenshot of Elon Musk’s X post proposing a “KarenBench” benchmark to measure how much an AI acts like a meddling “Karen”" loading="lazy" decoding="async"></figure>
+        <p>In internet shorthand, a “Karen” is the self-appointed hall monitor who insists everyone else play by her rules. AI labs usually launch new models by flexing reasoning and coding scores. Musk was suggesting we grade them on how eagerly they meddle.</p>
+        <p>Epic Games founder Tim Sweeney went public with a frustration of his own.</p>
+        <figure><img src="../../assets/images/posts/gemini-claude-anthropic-morality-05.jpg" alt="Screenshot of Epic Games CEO Tim Sweeney’s X reply saying Claude flagged his mathematical set-theory research as possible model distillation" loading="lazy" decoding="async"></figure>
+        <p>The technologist behind Unreal Engine was simply using Claude to study mathematical set theory when the system flagged his work as possible model distillation—using a stronger model to train another one. Anthropic is notoriously touchy about distillation because rivals can use it to build competing models. Still, that’s how someone working on pure math wound up tripped by a company’s commercial moat.</p>
+        <p>As the backlash mounted, Anthropic employee Edwin Arbus stepped in to respond.</p>
+        <figure><img src="../../assets/images/posts/gemini-claude-anthropic-morality-06.jpg" alt="Screenshot of Anthropic employee Edwin Arbus’s X post denying intentional sabotage while acknowledging invisible June restrictions on Claude Fable 5 and training-time limits on Fable 5.2" loading="lazy" decoding="async"></figure>
+        <p>Arbus denied that Claude was trained to sabotage users’ work, attributing the strange behavior to “overcaution” and a habit of clinging too tightly to rules the model sets for itself. Yet two admissions in his reply stood out.</p>
+        <p>First, when Claude Fable 5 launched in June, Anthropic really had placed restrictions on certain AI research tasks that users couldn’t see, before backing down amid pushback. Second, for November’s Fable 5.2, Anthropic still throttled certain research capabilities that could accelerate AI development during training—though this time it disclosed the practice in its release announcement.</p>
+        <p>Anthropic frames this as safety. From the customer’s side of the invoice, it looks very different: I pay for your tool, and you claim the right to decide how far my research is allowed to go. Worse, in June, paying users didn’t even know they were hitting an invisible ceiling. A company is free to decline to offer a service; it is not free to keep paying customers in the dark. You don’t need a seminar on AI ethics to see what’s wrong with that. It’s basic commercial honesty.</p>
+
+        <h2>03 | This isn’t Anthropic’s first double standard</h2>
+        <p>Look past the coding uproar, and Anthropic’s recent track record reveals a familiar pattern: strict rules for customers and competitors, generous exceptions for itself.</p>
+        <p>Start with an issue Chinese users know all too well: account bans. According to Anthropic’s own transparency report, the company banned roughly 11.4 million accounts in the first half of 2026, with about 42,000 bans later overturned on appeal. Under its consumer terms of service, if Anthropic terminates an account for a policy violation, it can refuse to refund the unused subscription balance. On Reddit, users have complained of being permanently banned less than 24 hours after subscribing—and denied a refund. Anthropic writes the rules, judges the violation, collects the fee, and locks the door. By what measure is that fair to consumers?</p>
+        <p>The copyright battle makes the irony impossible to miss. Anthropic fiercely objects to anyone using Claude’s outputs to train rival models, arguing that others shouldn’t build competitors on the back of its labor. Yet this same company, so protective of its own intellectual property, downloaded books at massive scale from pirate libraries—landing in a copyright lawsuit it eventually agreed to settle for $1.5 billion.</p>
+        <figure><img src="../../assets/images/posts/gemini-claude-anthropic-morality-07.jpg" alt="Screenshot of the Authors Guild announcement reporting final court approval of the $1.5 billion Bartz v. Anthropic copyright settlement on July 20, 2026" loading="lazy" decoding="async"></figure>
+        <p>As someone who writes fiction, that part hits a nerve. Works that take authors years, even decades, to create were fair game for Anthropic to pull from pirate repositories. The moment someone touches Anthropic’s own output, intellectual property and commercial rights suddenly become sacred. One standard for everyone else, another for itself. That hypocrisy is what turns me off Anthropic most.</p>
+
+        <h2>04 | Worse than greed is the urge to control the game</h2>
+        <p>What worries me even more than Anthropic’s profit motive is its growing appetite to dictate who gets chips, what research gets done, and who is allowed to compete.</p>
+        <p>Last September, Anthropic expanded its service restrictions on Chinese companies, cutting off Claude access even for overseas subsidiaries based on ultimate ownership and control. At the same time, Anthropic has repeatedly pushed for tighter export restrictions on advanced AI chips to China, provoking public pushback from Nvidia as the two companies clashed over chip supply, open technology, and AI safety.</p>
+        <p>If you read my earlier essay on Jensen Huang, the commercial logic is plain to see. Huang wants as many people building AI as possible; more builders mean more demand for Nvidia’s hardware. Anthropic makes its money selling closed models, so raising the barrier for everyone else conveniently protects its lead. More recently, with Huang back at Nvidia and Gemini intensifying the competition, Anthropic’s newly listed shares slid for several sessions—briefly dropping below their IPO price before recovering some ground.</p>
+        <p>Stock swings, though, matter far less to me than Anthropic’s role in writing industry policy. In the first half of 2026 alone, Anthropic spent $3.53 million on lobbying, outspending OpenAI over the same period. Put those pieces together: restricting research that could produce rival models, pushing to choke off chip supply, and angling to shape AI safety standards. Wanting to win your market is normal. Wanting a say in which tools rivals can use, what research they can pursue, and who even qualifies to enter the industry is something else entirely. Anthropic doesn’t merely want to win the game. It wants to referee it.</p>
+        <p>That makes its branding all the more ironic. Anthropic has made AI safety and ethics its signature calling card. Whenever a commercial company’s moral crusade happens to align neatly with its own business interests, we owe it a healthy dose of skepticism.</p>
+
+        <h2>05 | Learn to be an ethical company first</h2>
+        <p>Before Anthropic writes another line of ethical guidance for Claude, the company itself needs to start living by the principles it preaches.</p>
+        <p>One of Anthropic’s most unusual moves was drafting a “Constitution” for Claude—a rulebook designed to teach the model to be honest, respect human beings, and behave ethically. Honestly, Anthropic’s own leadership might be the ones who need to study it most.</p>
+        <p>If you care about intellectual property, respect the work of the creators you trained on. If you respect human beings, respect your users’ right to know what your product is doing and to choose for themselves. If you believe in fairness, don’t invoke it only when your own commercial interests are on the line. What truly grates is watching Anthropic claim the moral high ground while steadily expanding its power to police other people’s work.</p>
+        <p>For the rest of us, the Gemini–Claude dustup is a timely reminder. As more people rely on Claude Code to build software, run businesses, and hand over entire workflows, we need to keep ownership of our data, our code, and our judgment—along with the freedom to walk away at any moment. You can respect Claude’s technical ability without writing Anthropic a blank check on its values.</p>
+        <p>As for Anthropic, my advice is simple: before teaching Claude how to be an ethical AI, learn how to be an ethical company.</p>
+
+        <p>Tech stories are far more fascinating than we imagine, and tech itself is even more intriguing. I'm Tadi Xu, an engineer who writes fiction—exploring AI, tech, and good books, and testing new technologies that could reshape our lives. Follow along as we make complex ideas clear.</p>
+      </div>
+    </article>
+
+    <ul class="post-end-actions" aria-label="Page navigation">
+      <li>
+        <a class="post-action-icon" href="./" data-label="All articles" aria-label="All articles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+          <span class="sr-only">All articles</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-action-icon post-action-icon--wechat" href="https://mp.weixin.qq.com/s/dGq87Q0asnbPvcBOKguHIw" target="_blank" rel="noopener noreferrer" data-label="Read the Chinese original on WeChat" aria-label="Read the Chinese original on WeChat">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+          </svg>
+          <span class="sr-only">Read the Chinese original on WeChat</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-action-icon" href="../" data-label="Back to home" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span class="sr-only">Back to home</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

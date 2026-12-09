@@ -20,14 +20,20 @@ ROOT = Path(__file__).resolve().parent.parent
 NOTES_PATH = "/api/notes"
 PUBLIC_FILES = {
     "/index.html", "/projects.html", "/project.html", "/guestbook.html",
+    "/robots.txt", "/sitemap.xml", "/llms.txt",
     "/content.js", "/site.js", "/guestbook.js", "/styles.css", "/sections.css",
     "/desk-sprites.css", "/art.css", "/paper-ui.css", "/lettering.js",
 }
-PUBLIC_IMAGE_TYPES = {
+PUBLIC_DIR_TYPES = {
     ROOT / "assets": {".jpg", ".png", ".webp"},
     ROOT / "assets" / "paper-ui": {".svg"},
     ROOT / "assets" / "lettering": {".png"},
+    ROOT / "assets" / "images" / "posts": {".jpg", ".jpeg", ".png", ".webp", ".gif"},
+    ROOT / "posts": {".html", ".css", ".js"},
+    ROOT / "en": {".html"},
+    ROOT / "en" / "posts": {".html"},
 }
+EXCLUDED_FILES = {"/posts/_template.html"}
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
@@ -39,9 +45,36 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/":
             path = "/index.html"
+        elif path == "/en":
+            self.send_response(308)
+            self.send_header("Location", "/en/")
+            self.end_headers()
+            return None
+        elif path == "/en/":
+            path = "/en/index.html"
+        elif path == "/posts":
+            self.send_response(308)
+            self.send_header("Location", "/posts/")
+            self.end_headers()
+            return None
+        elif path == "/posts/":
+            path = "/posts/index.html"
+        elif path == "/en/posts":
+            query = urlsplit(self.path).query
+            self.send_response(308)
+            self.send_header("Location", "/en/posts/" + (f"?{query}" if query else ""))
+            self.end_headers()
+            return None
+        elif path == "/en/posts/":
+            path = "/en/posts/index.html"
         file = ROOT / path.lstrip("/")
-        image = file.suffix.lower() in PUBLIC_IMAGE_TYPES.get(file.parent, ())
-        if not (path in PUBLIC_FILES or image) or not file.is_file() or file.resolve() != file:
+        allowed_dir_file = file.suffix.lower() in PUBLIC_DIR_TYPES.get(file.parent, ())
+        if (
+            path in EXCLUDED_FILES
+            or not (path in PUBLIC_FILES or allowed_dir_file)
+            or not file.is_file()
+            or file.resolve() != file
+        ):
             self.send_error(404)
             return None
         self.path = path

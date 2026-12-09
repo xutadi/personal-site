@@ -9,7 +9,7 @@
     "directory": ".",
     "binding": "SITE_ASSETS",
     "html_handling": "none",
-    "run_worker_first": ["/", "/api/*"]
+    "run_worker_first": ["/", "/en", "/en/", "/posts", "/posts/", "/en/posts", "/en/posts/", "/api/*"]
   },
   "d1_databases": [
     {

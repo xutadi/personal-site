@@ -5,6 +5,10 @@ window.siteContent = {
     "打开作品集，还能看到我的自媒体和小说创作记录。"
   ],
   email: "xutadi.studio@gmail.com",
+  bio: {
+    name: "徐塔迪",
+    tagline: "徐塔迪，一个写小说的工程师 / 在技术狂飙的时代，陪你走向更好的生活"
+  },
   wechatGroup: {
     groupImage: "",
     groupExpiresAt: "",
@@ -36,7 +40,12 @@ window.siteContent = {
     x: "https://x.com/xutadi",
     xiaohongshu: "https://xhslink.cn/o/8UoroiKZt2E",
     weibo: "https://weibo.com/u/7875121150",
-    instagram: "https://www.instagram.com/xutadi_/"
+    instagram: "https://www.instagram.com/xutadi_/",
+    github: "https://github.com/xutadi",
+    // 缺失平台占位符：补全真实主页 URL 后可启用身份互证外链
+    zhihu: "",
+    bilibili: "",
+    youtube: ""
   },
   socialQr: {
     "wechat-oa": { image: "./assets/qr-wechat-oa.jpg", app: "微信" },
@@ -78,12 +87,119 @@ window.siteContent = {
     },
     media: {
       title: "自媒体",
-      description: "通过文章和视频分享 AI 实操和科技体验，也关注无障碍科技。"
+      description: "通过文章和视频分享 AI 实操和科技体验，也关注无障碍科技。",
+      categories: [
+        {
+          id: "articles",
+          title: "文章",
+          summary: "深度长文、AI 观察、科技评论与无障碍科技记录。",
+          url: "./posts/",
+          actionLabel: "进入文章 · 深度思考"
+        },
+        {
+          id: "videos",
+          title: "视频",
+          summary: "AI 工具实操、科技体验与日常分享视频内容。",
+          url: "",
+          actionLabel: "视频专栏整理中"
+        }
+      ]
     },
     writing: {
       title: "小说",
       description: "用汇总数字记录我的小说创作进展。",
       stats: []
+    }
+  },
+  locales: {
+    en: {
+      bio: {
+        name: "Tadi Xu",
+        role: "An engineer who writes fiction · Tech Writer · Builder",
+        tagline: "Exploring AI, vibe coding, and good books—making complex ideas clear."
+      },
+      dialogue: [
+        "Everything on the desk is draggable. Hit \"Reset Desk\" anytime to tidy up.",
+        "Scroll down to check out my builds and indie projects.",
+        "Open Works for AI, vibe coding, book picks, and fiction notes."
+      ],
+      guestbookOwnerNote: {
+        message: "Thanks for stopping by! Pick a favorite desk item or drop a thought on a sticky note.",
+        date: "2026-11-27"
+      },
+      guestbookExamples: [
+        "Wait—the glasses aren't just painted on? You can actually drag them!",
+        "I dragged the pencil all the way across the desk. Glad there's a reset button.",
+        "That little robot looks like it's waiting for me to mess up the desk.",
+        "Love the blue-and-yellow palette—reminds me of my childhood pencil case.",
+        "\"An engineer who writes fiction\" is such a memorable tagline.",
+        "Came over from Xiaohongshu—didn't realize you also build mini-tools!",
+        "Friends sounds really thoughtful. Bookmarking it to try later.",
+        "Would love a behind-the-scenes post on how a small tool goes from idea to launch.",
+        "Really appreciate the focus on accessible tech. Hope you share more everyday phone tips.",
+        "Accidentally dragged a desk item while scrolling on mobile—the drag cue helped!",
+        "Super curious about the fiction corner. How do you switch between coding and writing?",
+        "Finished browsing. Suddenly feel like tidying up my own desk :)"
+      ],
+      socialQr: {
+        "wechat-oa": { image: "./assets/qr-wechat-oa.jpg", app: "WeChat" },
+        "wechat-video": { image: "./assets/qr-wechat-video.jpg", app: "WeChat" },
+        douyin: { image: "./assets/qr-douyin.jpg", app: "Douyin" }
+      },
+      works: {
+        engineering: {
+          featuredIds: ["friendship-crossroads"],
+          items: [
+            {
+              id: "friendship-crossroads",
+              title: "Friends",
+              summary: "A guided prompt tool to unpack a friendship moment and decide your next step.",
+              contribution: "Designed the prompt flow and outcomes, and validated the interactive prototype.",
+              type: "Xiaohongshu Mini-Tool",
+              status: "Prototype",
+              featuredImage: {
+                src: "./assets/friendship-crossroads-cover.jpg",
+                alt: "Two people sitting on blue hand-drawn stairs leading toward a glowing yellow door.",
+                width: 1440,
+                height: 960
+              },
+              image: {
+                src: "./assets/friendship-crossroads-screenshot.jpg",
+                alt: "Interface preview of the Friends interactive mini-tool.",
+                width: 880,
+                height: 1760
+              },
+              url: "https://www.xiaohongshu.com/s/poster?bgimg=https%3A%2F%2Fsns-redskillhub-s1.xhscdn.com%2Fred_app_image%2F1040g4m8327t1gu2a6q104a36pheast5bfp7cvko%3Fsign%3Da742d0dcf4b69c76ace259ead21ae5ba%26t%3D6ce4a2e8&deeplink=xhsdiscover%3A%2F%2FminiTool%2F6afbf2f1b511a200150b2b91%3Fsource%3Dh5%26page_key%3D28%26xhsMpScreenMode%3Dfull",
+              linkLabel: "Try on Xiaohongshu"
+            }
+          ]
+        },
+        media: {
+          title: "Writing & Media",
+          description: "Essays and videos exploring AI, vibe coding, accessible tech, and good books.",
+          categories: [
+            {
+              id: "articles",
+              title: "Articles",
+              summary: "Long-form essays on AI, the tech industry, and the people affected by it.",
+              url: "./en/posts/",
+              actionLabel: "Read the articles"
+            },
+            {
+              id: "videos",
+              title: "Videos",
+              summary: "Hands-on AI workflows, vibe coding demos, and book picks.",
+              url: "",
+              actionLabel: "Coming soon"
+            }
+          ]
+        },
+        writing: {
+          title: "Fiction",
+          description: "A running log of my fiction writing milestones.",
+          stats: []
+        }
+      }
     }
   }
 };

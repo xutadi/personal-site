@@ -1,6 +1,7 @@
 /* Paper cutouts sit behind the original link and button hit areas. */
 body .nav-tab,
 body .menu-toggle,
+body .lang-switch,
 body .reset-desk {
   border: 0;
   border-radius: 0;
@@ -8,15 +9,15 @@ body .reset-desk {
   box-shadow: none;
   isolation: isolate;
 }
-body :is(.nav-tab,.menu-toggle,.reset-desk):active { box-shadow: none; }
-body :is(.nav-tab,.menu-toggle,.reset-desk)::before {
+body :is(.nav-tab,.menu-toggle,.lang-switch,.reset-desk):active { box-shadow: none; }
+body :is(.nav-tab,.menu-toggle,.lang-switch,.reset-desk)::before {
   inset: 0;
   width: auto;
   height: auto;
   z-index: -1;
   background: var(--button-illustration) center / 100% 100% no-repeat;
   mask-image: none;
-  filter: drop-shadow(.5px 1.8px .55px rgb(20 34 201 / .18));
+  filter: drop-shadow(1.5px 2.5px 0 rgb(20 34 201 / .22));
   transition: transform 230ms cubic-bezier(.34, 1.56, .64, 1), filter 180ms ease;
 }
 body .nav-tab { min-block-size: 2.75rem; padding-inline: clamp(.88rem, 1.7vw, 1.9rem); }
@@ -24,6 +25,11 @@ body .nav-tab--work { --button-illustration: url("./assets/paper-ui/nav-work.svg
 body .nav-tab--about { --button-illustration: url("./assets/paper-ui/nav-about.svg"); }
 body .nav-tab--notes { --button-illustration: url("./assets/paper-ui/nav-notes.svg"); }
 body .nav-tab--contact { --button-illustration: url("./assets/paper-ui/nav-contact.svg"); }
+body .lang-switch {
+  --button-illustration: url("./assets/paper-ui/nav-notes.svg");
+  min-block-size: 2.75rem;
+  padding-inline: clamp(.85rem, 1.35vw, 1.35rem);
+}
 body .guestbook-back-desk {
   --button-illustration: url("./assets/paper-ui/back.svg");
   display: inline-flex;
@@ -84,6 +90,13 @@ body .dialogue-dots button[aria-pressed="true"]::before {
     padding-inline: 0;
   }
   body .menu-toggle::before { inset: 0 -1px 1px; }
+  body .lang-switch {
+    min-block-size: 2.75rem;
+    padding-inline: .78rem;
+  }
+  body .header-actions:has(.menu-toggle) .lang-switch {
+    --button-illustration: url("./assets/paper-ui/nav-contact.svg");
+  }
   body .site-nav {
     top: 3.46rem;
     inline-size: 128px;
@@ -166,6 +179,8 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   pointer-events: none;
   background: var(--button-illustration) center / 100% 100% no-repeat;
   mask-image: none;
+  filter: drop-shadow(1.5px 2.5px 0 rgb(20 34 201 / .2));
+  transition: transform 230ms cubic-bezier(.34, 1.56, .64, 1), filter 180ms ease;
 }
 .contact-email {
   --button-illustration: url("./assets/paper-ui/contact.svg");
@@ -237,21 +252,21 @@ body .dialogue-dots button[aria-pressed="true"]::before {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
+  :is(.nav-tab, .menu-toggle, .lang-switch, .reset-desk, .contact-email,
     .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch):hover::before {
     transform: translateY(-2.5px);
-    filter: brightness(1.03) drop-shadow(1.5px 3.5px 1px rgb(20 34 201 / .22));
+    filter: brightness(1.03) drop-shadow(2.5px 4.5px 0 rgb(20 34 201 / .26));
   }
-  :is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
+  :is(.nav-tab, .menu-toggle, .lang-switch, .reset-desk, .contact-email,
     .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch):hover {
     transform: translateY(-2px);
   }
 }
-:is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
+:is(.nav-tab, .menu-toggle, .lang-switch, .reset-desk, .contact-email,
   .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch) {
   transition: transform 230ms cubic-bezier(.34, 1.56, .64, 1);
 }
-:is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
+:is(.nav-tab, .menu-toggle, .lang-switch, .reset-desk, .contact-email,
   .dialog-close, .qr-download, .back-to-top, .ticker-toggle, .project-launch):active::before {
   translate: 0 1px;
 }
@@ -295,7 +310,7 @@ body .dialogue-dots button[aria-pressed="true"]::before {
   .lettering-glyph::after { display: none; }
 }
 @media (forced-colors: active) {
-  :is(.nav-tab, .menu-toggle, .reset-desk, .contact-email,
+  :is(.nav-tab, .menu-toggle, .lang-switch, .reset-desk, .contact-email,
     .dialog-close, .qr-download, .back-to-top, .ticker-toggle) {
     border: 1px solid ButtonText;
     background: ButtonFace;

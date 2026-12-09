@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdfe">
+  <meta name="author" content="徐塔迪">
+  <meta name="description" content="死对头 OpenAI 和 Anthropic 罕见联手发声明，白宫连夜下场，比特币一夜蒸发千亿，Chrome 直接给全网下达 100 天通牒。顺着时间线往回扒了 11 年，这根本不是常规安全升级，而是一场彻底藏不住的惊天大瓜。">
+  <title>美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了｜徐塔迪</title>
+  <link rel="canonical" href="https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html">
+  <link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/nsa-encryption-openai-anthropic.html">
+  <link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="徐塔迪｜一个写小说的工程师">
+  <meta property="og:title" content="美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了">
+  <meta property="og:description" content="死对头 OpenAI 和 Anthropic 罕见联手发声明，白宫连夜下场，比特币一夜蒸发千亿，Chrome 直接给全网下达 100 天通牒。顺着时间线往回扒了 11 年，这根本不是常规安全升级，而是一场彻底藏不住的惊天大瓜。">
+  <meta property="og:url" content="https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="徐塔迪">
+  <link rel="stylesheet" href="../styles.css?v=19">
+  <link rel="stylesheet" href="../sections.css?v=38">
+  <link rel="stylesheet" href="../paper-ui.css?v=15">
+  <link rel="stylesheet" href="./posts.css?v=7">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html#article",
+      "headline": "美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了",
+      "description": "死对头 OpenAI 和 Anthropic 罕见联手发声明，白宫连夜下场，比特币一夜蒸发千亿，Chrome 直接给全网下达 100 天通牒。顺着时间线往回扒了 11 年，这根本不是常规安全升级，而是一场彻底藏不住的惊天大瓜。",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "zh-CN",
+      "url": "https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://xutadi.github.io/personal-site/#person",
+        "name": "徐塔迪",
+        "url": "https://xutadi.github.io/personal-site/",
+        "sameAs": [
+          "https://x.com/xutadi",
+          "https://xhslink.cn/o/8UoroiKZt2E",
+          "https://weibo.com/u/7875121150",
+          "https://www.instagram.com/xutadi_/",
+          "https://github.com/xutadi",
+          "http://weixin.qq.com/r/mp/czphecvE8JaPrY8a929h"
+        ],
+        "alternateName": [
+          "Tadi Xu",
+          "XUTADI"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://xutadi.github.io/personal-site/#person",
+        "name": "徐塔迪",
+        "url": "https://xutadi.github.io/personal-site/"
+      },
+      "articleSection": "科技背后的生意",
+      "keywords": [
+        "科技背后的生意",
+        "AI安全",
+        "科技评论"
+      ],
+      "image": "https://xutadi.github.io/personal-site/assets/images/posts/nsa-encryption-openai-anthropic-01.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "OpenAI、Anthropic 和白宫为什么突然催促全网升级加密系统？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "前沿 AI 模型在普通算力下发现了商用加密体系（尤其是 256 位椭圆曲线）的底层数学弱点，NSA 与 CISA 随即发布紧急指南，要求各机构尽快撤离 256 位曲线并向后量子或更强加密迁移。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么这件事和 11 年前（2015 年）的 NSA 名单有关？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2015 年 6 月美国众议院高票通过的禁止在加密标准中植入后门条款在终版法案中被抹去，两个月后 NSA 便以防备量子计算机为由将 256 位椭圆曲线移出安全名单；而 2026 年 AI 模型撞破的恰好就是同一把锁。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么加密货币市场会在这场风波中大幅震荡？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "比特币和以太坊等加密资产底层广泛依赖 256 位椭圆曲线加密，且去中心化网络难以像传统银行一样一夜统一升级，大量暴露公钥的钱包面临潜在风险，引发市场恐慌。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://xutadi.github.io/personal-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "文章 · 深度思考",
+          "item": "https://xutadi.github.io/personal-site/posts/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了",
+          "item": "https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="../lettering.js?v=15" defer></script>
+  <script src="./posts.js?v=2" defer></script>
+</head>
+<body class="posts-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="site-mark site-stamps" href="../index.html" aria-label="徐塔迪，回到首页">
+      <span class="site-stamp site-stamp--xu" aria-hidden="true">XU</span>
+      <span class="site-stamp site-stamp--ta" aria-hidden="true">TA</span>
+      <span class="site-stamp site-stamp--di" aria-hidden="true">DI</span>
+    </a>
+    <div class="header-actions">
+      <a class="lang-switch" href="../en/posts/nsa-encryption-openai-anthropic.html" lang="en" hreflang="en" aria-label="Switch to English">
+        <span class="lang-switch-item">EN</span><span class="lang-switch-sep" aria-hidden="true">/</span><span class="lang-switch-item is-active">中文</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a class="nav-tab nav-tab--work" href="../index.html#works">作品集</a>
+        <a class="nav-tab nav-tab--about" href="../index.html#about">关于</a>
+        <a class="nav-tab nav-tab--notes" href="../guestbook.html">留言墙</a>
+        <a class="nav-tab nav-tab--contact" href="../index.html#contact" data-wechat-nav>联系 · 加群</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="posts-main">
+    <nav class="post-breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">文章 · 深度思考</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了</span>
+    </nav>
+
+    <article class="post-article">
+      <header class="post-header">
+        <h1>美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了</h1>
+        <div class="post-meta">
+          <span>作者：徐塔迪</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-07">2026-12-07</time>
+          <a class="post-category" href="./?category=%E7%A7%91%E6%8A%80%E8%83%8C%E5%90%8E%E7%9A%84%E7%94%9F%E6%84%8F">科技背后的生意</a>
+          <span class="post-tag">AI安全</span>
+          <span class="post-tag">科技评论</span>
+        </div>
+      </header>
+
+      <aside class="post-aeo-panel" aria-label="文章速览与常见问答">
+        <section class="post-tldr" aria-labelledby="tldr-heading">
+          <h2 id="tldr-heading">核心摘要</h2>
+          <ul>
+            <li>死对头 OpenAI 与 Anthropic 罕见联手发声并踩下研发急刹车，白宫、NSA 与 CISA 联合确认前沿 AI 模型在数学上发现了商用加密体系弱点，NSA 紧急要求撤离 256 位椭圆曲线加密。</li>
+            <li>加密货币市场随之剧烈震荡、比特币单日暴跌超 6%，Chrome 浏览器也下达 100 天最后通牒停用 256 位证书，却未动老旧的 RSA。</li>
+            <li>串联 2015 年国会禁止加密后门条款离奇消失与 NSA 两个月后踢出 256 位曲线的时间线，指向 AI 模型意外复现了 NSA 隐瞒 11 年的破译手段，迫使美方拉着全网紧急换锁。</li>
+          </ul>
+        </section>
+
+        <section class="post-faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">FAQ 常见问答</h2>
+          <dl class="faq-list">
+            <div class="faq-item">
+              <dt>Q：OpenAI、Anthropic 和白宫为什么突然催促全网升级加密系统？</dt>
+              <dd>A：前沿 AI 模型在普通算力下发现了商用加密体系（尤其是 256 位椭圆曲线）的底层数学弱点，NSA 与 CISA 随即发布紧急指南，要求各机构尽快撤离 256 位曲线并向后量子或更强加密迁移。</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Q：为什么这件事和 11 年前（2015 年）的 NSA 名单有关？</dt>
+              <dd>A：2015 年 6 月美国众议院高票通过的禁止在加密标准中植入后门条款在终版法案中被抹去，两个月后 NSA 便以防备量子计算机为由将 256 位椭圆曲线移出安全名单；而 2026 年 AI 模型撞破的恰好就是同一把锁。</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Q：为什么加密货币市场会在这场风波中大幅震荡？</dt>
+              <dd>A：比特币和以太坊等加密资产底层广泛依赖 256 位椭圆曲线加密，且去中心化网络难以像传统银行一样一夜统一升级，大量暴露公钥的钱包面临潜在风险，引发市场恐慌。</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <div class="post-body">
+        <p>出大事了。</p>
+        <p>如果你平时只刷 AI 圈的新闻，这两天肯定刷到了一件让人诧异的怪事：OpenAI 和 Anthropic，这两家平时恨不得把对方生吞活剥的死对头，居然突然停战，手拉手发了一份联合声明。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-01.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>没发新模型，没晒跑分，整篇声明写得语焉不详，但透着一股藏不住的慌张——他们拼命催着全互联网赶紧升级加密系统，甚至把自己的系统迁移计划，从“几年后”硬生生提前到了 2027 年上半年。</p>
+        <p>到底发生什么事了？什么东西能把这两家死对头吓成这样？</p>
+        <p>顺着线索往前扒了一周，越扒发现瓜越大。这根本不是什么常规安全升级，而是两家公司还没发布的 AI 模型，一不小心把美国国安局（NSA）藏了 11 年的惊天秘密，给一脚踢爆了。</p>
+        <p>最早露出马脚的，是 11 月 30 日那天。</p>
+        <p>下午两点半，Anthropic 的 CEO Dario Amodei 突然发长文，急切地呼吁给 AI 的“递归自我改进”设限速，直接宣布把下一代模型的预训练推迟至少六周。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-02.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>最诡异的是，仅仅过了五个小时，平时喊“加速”最疯狂的 OpenAI CEO Sam Altman 也坐不住了。他罕见地发帖松口，说必须限制超级智能相对于人类能变得多聪明，确保人类还能掌控未来。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-03.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>两个死对头，同一天，隔着五个小时，像同时看到了什么恐怖的东西一样，猛踩急刹车。</p>
+        <p>他们到底在实验室里撞见了什么？</p>
+        <p>两天后，白宫直接下场了。</p>
+        <p>12 月 2 日，白宫国家网络总监办公室、美国国家安全局（NSA）和网络安全局（CISA）罕见地甩出一份联合声明。声明里白纸黑字承认：美国前沿 AI 模型在数学上取得了突破，发现了当前商用加密体系里的致命弱点。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-04.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>官方嘴上还在安抚大家，说目前还不构成“迫在眉睫且广泛存在”的威胁。</p>
+        <p>听懂官话里的潜台词了吗？意思就是：破解方法已经有了，只是现在跑一次还要烧掉天价算力，普通黑客暂时用不起。</p>
+        <p>可真正把整个硅谷吓出冷汗的，是当天晚上的一场“说漏嘴”。</p>
+        <p>全球最大的网络安全巨头之一 Cloudflare 的 CEO Matthew Prince，刚从政府闭门简报会里走出来。有网友在 X 上直接问他：“你们真的把 RSA-2048 加密给破了吗？”</p>
+        <p>他冷不丁回了一句：“还有比那更糟的东西。”</p>
+        <p>这话一出，全网炸锅。OpenAI 的核心研究员 roon 立刻在底下发火抱怨，没过多久，Matthew Prince 就慌忙把这条回复删了。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-05.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>比 RSA-2048 被破还糟的东西是什么？</p>
+        <p>看看 NSA 同步下发的紧急技术指南就懂了。指南里催着所有机构赶紧排查、立刻撤离 256 位椭圆曲线加密，甚至急到放话说：如果来不及换成最新的后量子密码，哪怕先退回老旧的 RSA 和 384 位曲线也行！</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-06.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>256 位椭圆曲线是什么？它是整个互联网和加密货币世界最常用的防盗门锁。你每天打开的 HTTPS 网页、比特币、以太坊，背后守门的几乎全是它。</p>
+        <p>现在，官方突然冲出来大喊：这把锁不安全了，快换锁！</p>
+        <p>币圈当场崩盘。</p>
+        <p>传统银行还能连夜发通知、统一给服务器换锁，可比特币是去中心化的，根本没法一夜之间全网升级。更致命的是，包括中本聪在内，数百万个比特币钱包的公钥都赤裸裸地暴露在外。一旦破解方法泄露，这些钱包就是待宰的羔羊。</p>
+        <p>12 月 3 日，比特币单日暴跌超 6%，整个加密货币市场一夜之间蒸发 1000 亿美元。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-07.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>还没完，看看谷歌干了什么。</p>
+        <p>在这场大地震里，谷歌既没在 OpenAI 和 Anthropic 的联合声明上署名，也没对外说一个字。但 Chrome 浏览器悄无声息地直接亮了刀：给全互联网下达 100 天最后通牒，到期停用 256 位证书，却对老旧的 RSA 一动不动。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-08.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>一声不吭，直接封门。懂行的人一眼就看穿了——谷歌的 Gemini 大概率也撞上了同一个怪物，只是谷歌选择闭口不言，先把自家门锁焊死。</p>
+        <p>事情扒到这里，已经够吓人了。可真正的重磅大瓜，是把时间倒带回 11 年前。</p>
+        <p>2015 年，NSA 曾干过一件让全球密码学界至今想不通的怪事。</p>
+        <p>那一年，NSA 突然把 256 位椭圆曲线从官方批准名单里踢了出去，要求各机构继续用老旧的 RSA 和 384 位曲线。对外找的借口冠冕堂皇：提前防备未来的量子计算机。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-09.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>11 年过去了，能破解加密的量子计算机连影子都没见着。</p>
+        <p>可偏偏到了 2026 年，OpenAI 和 Anthropic 还没发布的 AI 模型，在普通算力下精准撞破的，居然就是 2015 年 NSA 悄悄抛弃的那同一把锁！</p>
+        <p>天底下真有这么巧的事？</p>
+        <p>就在海外技术圈疯狂复盘 2015 年那份名单时，美国现任国会众议员托马斯·马西（Thomas Massie）亲自下场，在 X 上甩出了一份 11 年前的国会铁证。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-10.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>他直接挑明：2015 年 6 月，他曾推动众议院以 383 票赞成、43 票反对的压倒性优势，通过了一项修正案，明文禁止制定加密标准的 NIST，动用联邦资金与 NSA 或中情局合作，在加密标准里植入秘密后门。</p>
+        <p>结果呢？这么高票通过的禁令，最后竟然在终版法案里被悄悄抹掉了。</p>
+        <p>马西在帖子最后留了一句让人毛骨悚然的话：“我认为，AI 发现这些秘密后门是必然的——如果它现在还没发现的话。”</p>
+        <p>把两条时间线往一块儿一拼，整个真相基本浮出水面。</p>
+        <p>2015 年 6 月，国会禁止留后门的条款离奇消失；仅仅两个月后的 2015 年 8 月，NSA 就借口“量子计算机”，把 256 位曲线踢出了自家安全名单。</p>
+        <p>海外密码学圈瞬间拼出了一个最黑暗、也最合理的推论：</p>
+        <p>NSA 很可能早在 2015 年，就已经掌握了针对 256 位椭圆曲线的秘密破译手段。整整 11 年，他们攥着这把别人不知道的万能钥匙，把全球加密流量当成单向透明的玻璃房在看。</p>
+        <p>那问题来了：既然瞒了十一年都没人发现，为什么偏偏这周藏不住了？</p>
+        <p>答案就藏在 OpenAI 和 Anthropic 那份联合声明里最扎眼的两句话里。</p>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-11.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <figure><img src="../assets/images/posts/nsa-encryption-openai-anthropic-12.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>第一句说，这些底层数学弱点“一直都存在”。第二句直接摊牌：“美国实验室并不是唯一的研究实验室。”</p>
+        <p>声明还专门搬出图灵奖得主 Shafi Goldwasser 这周的原话：放慢合规研究，根本阻止不了对手做出同样的发现。</p>
+        <p>想想那个画面有多荒诞。</p>
+        <p>NSA 费尽心机藏了十一年的顶级情报武器，结果自家两家 AI 实验室训出了太聪明的模型，不小心把这道藏了十年的数学题重新解了出来，还老老实实双手奉上，密报给了政府。</p>
+        <p>更要命的是，既然美国 AI 今天能解出来，就意味着大洋彼岸的中国实验室，或者其他顶尖研究机构，最多落后几个月，也能解出同一道题。</p>
+        <p>NSA 维持了 11 年的情报垄断，一夜之间彻底崩盘。</p>
+        <p>武器一旦不再只有自己能用，留着它就会捅向自己。NSA 唯一的止损方式，就是在对手追上来之前，拉着全球互联网一起紧急换锁，亲手毁掉自己藏了 11 年的秘密。</p>
+        <p>这才是死对头突然握手言和、白宫连夜发警报、大佬惊慌删帖、Chrome 下达百日通牒背后的完整真相。</p>
+        <p>过去十年，全世界都在提防遥不可及的量子计算机。谁也没想到，量子计算机还没影，AI 已经先一步把手伸进了互联网最底层的暗门里。</p>
+        <p>更让人脊背发凉的是，在这场关乎几十亿人数字安全的风暴里，几家 AI 巨头和政府闭门开完会，只扔出几句语焉不详的暗语，就让全网在 100 天内手忙脚乱换锁，让千亿美元一夜蒸发。</p>
+        <p>我们连家里的防盗门到底是怎么被撬松的都无权知道，只能在巨头的慌乱里，被动等待下一把新锁。</p>
+        <p>科技圈的故事远比我们想象中精彩，而科技本身，也远比我们想象中有趣。</p>
+        <p>我是徐塔迪，一个写小说的工程师。聊聊 AI，讲讲科技，分享好书，也亲自体验那些可能改变我们生活的新技术。</p>
+        <p>关注我，一起把复杂的科技讲明白，把有趣的技术用起来。</p>
+      </div>
+    </article>
+
+    <ul class="post-end-actions" aria-label="页面导航">
+      <li>
+        <a class="post-action-icon" href="./" data-label="全部文章" aria-label="全部文章">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+          <span class="sr-only">全部文章</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-action-icon post-action-icon--wechat" href="https://mp.weixin.qq.com/s/ykehIhFrwXsic1uG_N823w" target="_blank" rel="noopener noreferrer" data-label="阅读微信公众号原文" aria-label="阅读微信公众号原文">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+          </svg>
+          <span class="sr-only">阅读微信公众号原文</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-action-icon" href="../index.html" data-label="回到首页" aria-label="回到首页">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span class="sr-only">回到首页</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,5 +1,91 @@
 (() => {
-  const content = window.siteContent ?? {};
+  const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
+  const rootBase = new URL(document.documentElement.dataset.root || './', document.baseURI);
+  const rawContent = window.siteContent ?? {};
+  const content = isEn && rawContent.locales?.en ? { ...rawContent, ...rawContent.locales.en } : rawContent;
+  const ui = isEn
+    ? {
+        dialogue1: 'Scroll down to check out my builds and indie projects.',
+        dialogue2: 'Open Works for AI, vibe coding, book picks, and fiction notes.',
+        deskReset: 'Desk reset.',
+        itemReturned: 'Item returned.',
+        tickerPlay: 'Resume ticker',
+        tickerPause: 'Pause ticker',
+        myRole: (text) => `My role: ${text}`,
+        openProject: 'Open project',
+        projectCount: (n) => `${n} ${n === 1 ? 'project' : 'projects'}`,
+        expandDevNote: 'Expand builder note',
+        collapseDevNote: 'Collapse builder note',
+        moveNote: (title) => `Move sticky note: ${title}`,
+        viewProject: 'View project',
+        projectTitleSuffix: (title) => `${title}｜Tadi Xu`,
+        projectNotFound: 'Project not found',
+        qrHelp: (app) => `Scan with ${app}. On mobile, save the QR code first and scan from your album.`,
+        qrAlt: (name) => `${name} QR code`,
+        wechatSubject: 'WeChat Group Request',
+        wechatBody: 'Hi! I would like to join the site WeChat group. Thank you!',
+        wechatUnavailable: 'Group invites are currently closed.',
+        wechatAdminHeading: 'Reach Assistant',
+        wechatGroupHeading: 'WeChat Group',
+        wechatGroupQrAlt: 'WeChat group QR code',
+        wechatAdminQrAlt: 'WeChat assistant QR code',
+        contactPending: (socialMissing, emailMissing) => {
+          const items = [];
+          if (socialMissing) items.push('some social links');
+          if (emailMissing) items.push('email');
+          return items.length ? `Pending: ${items.join(' and ')}.` : '';
+        },
+        recordedAt: (date) => `Recorded ${date}`,
+        viewNow: 'Explore',
+        comingSoon: 'Coming soon',
+        writingEmpty: 'Public fiction notes are being organized.',
+        mediaEmpty: 'Media showcase is being organized.',
+      }
+    : {
+        dialogue1: '往下翻，看看我的独立开发项目。',
+        dialogue2: '打开作品集，还能看到我的自媒体和小说创作记录。',
+        deskReset: '桌面已复位。',
+        itemReturned: '物件已归位。',
+        tickerPlay: '继续滚动消息',
+        tickerPause: '暂停滚动消息',
+        myRole: (text) => `我的工作：${text}`,
+        openProject: '体验项目',
+        projectCount: (n) => `${n} 个项目`,
+        expandDevNote: '展开开发便签',
+        collapseDevNote: '收起开发便签',
+        moveNote: (title) => `移动便签：${title}`,
+        viewProject: '查看项目',
+        projectTitleSuffix: (title) => `${title}｜徐塔迪`,
+        projectNotFound: '项目未找到',
+        qrHelp: (app) => `打开${app}扫一扫。用手机浏览时，可以先保存二维码，再从相册扫码。`,
+        qrAlt: (name) => `${name}关注二维码`,
+        wechatSubject: '网站入群申请',
+        wechatBody: '你好，我想加入网站的微信群。谢谢！',
+        wechatUnavailable: '入群邀请暂未开放。',
+        wechatAdminHeading: '联系小助理',
+        wechatGroupHeading: '加入微信群',
+        wechatGroupQrAlt: '微信群二维码',
+        wechatAdminQrAlt: '微信小助理二维码',
+        contactPending: (socialMissing, emailMissing) => {
+          const items = [];
+          if (socialMissing) items.push('部分社媒入口');
+          if (emailMissing) items.push('邮箱');
+          return items.length ? `${items.join('与')}待补充。` : '';
+        },
+        recordedAt: (date) => `记录于 ${date}`,
+        viewNow: '立即查看',
+        comingSoon: '整理中',
+        writingEmpty: '可公开的小说创作记录正在整理。',
+        mediaEmpty: '自媒体资料正在整理。',
+      };
+
+  for (const link of document.querySelectorAll('.lang-switch[data-preserve-query]')) {
+    if (location.search) {
+      const target = new URL(link.getAttribute('href'), document.baseURI);
+      target.search = location.search;
+      link.href = target.pathname + target.search + target.hash;
+    }
+  }
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = window.matchMedia('(max-width: 760px)');
@@ -52,8 +138,8 @@
   if (guide && dialogueBox) {
     const fallbackLines = [
       dialogue.textContent.trim(),
-      '往下翻，看看我的独立开发项目。',
-      '打开作品集，还能看到我的自媒体和小说创作记录。',
+      ui.dialogue1,
+      ui.dialogue2,
     ];
     const lines = fallbackLines.map((line, index) => content.dialogue?.[index] || line);
     guide.setAttribute('data-tap-cue', '');
@@ -301,7 +387,7 @@
         });
       }
       dragLayer = 0;
-      if (status) status.textContent = '桌面已复位。';
+      if (status) status.textContent = ui.deskReset;
     }
 
     const directions = {
@@ -328,7 +414,7 @@
           event.preventDefault();
           finishDrag();
           restoreObject(object);
-          if (status) status.textContent = '物件已归位。';
+          if (status) status.textContent = ui.itemReturned;
           return;
         }
 
@@ -484,6 +570,136 @@
     let entryFrame = 0;
     let lastStepTime = 0;
     let pendingSnap = false;
+
+    const stickers = [...about.querySelectorAll('[data-about-sticker]')];
+    const stickerPositions = new Map();
+    const stickerDirections = {
+      ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
+    };
+    let stickerDrag;
+    let stickerLayer = 3;
+
+    function moveSticker(sticker, x, y) {
+      const minX = 6 - sticker.offsetLeft;
+      const maxDeltaX = Math.max(minX, about.clientWidth - sticker.offsetWidth - 6 - sticker.offsetLeft);
+      const minY = 4 - sticker.offsetTop;
+      const maxDeltaY = Math.max(minY, about.clientHeight - sticker.offsetHeight - 4 - sticker.offsetTop);
+      const clampedX = clamp(x, minX, maxDeltaX);
+      const clampedY = clamp(y, minY, maxDeltaY);
+      sticker.style.setProperty('--drag-x', `${clampedX}px`);
+      sticker.style.setProperty('--drag-y', `${clampedY}px`);
+      stickerPositions.set(sticker, { x: clampedX, y: clampedY });
+    }
+
+    function positionAboutStickers() {
+      if (!stickers.length) return;
+      const aboutWidth = about.clientWidth;
+      const noteRight = aboutNote.offsetLeft + aboutNote.offsetWidth;
+      const noteBottom = aboutNote.offsetTop + aboutNote.offsetHeight;
+      const rightSpace = aboutWidth - noteRight;
+      for (const sticker of stickers) {
+        const sw = sticker.offsetWidth || 120;
+        const sh = sticker.offsetHeight || 56;
+        let x;
+        let y;
+        if (rightSpace >= sw + 28) {
+          const gap = clamp(rightSpace * .09, 18, 34);
+          x = Math.min(aboutWidth - sw - 12, noteRight + gap);
+          y = Math.max(aboutNote.offsetTop + 40, noteBottom - sh * .68);
+        } else {
+          x = Math.max(12, Math.min(aboutWidth - sw - 12, noteRight - sw + 4));
+          y = noteBottom + 8;
+        }
+        sticker.style.setProperty('--sticker-x', `${Math.round(x)}px`);
+        sticker.style.setProperty('--sticker-y', `${Math.round(y)}px`);
+        const pos = stickerPositions.get(sticker);
+        if (pos && (pos.x || pos.y)) moveSticker(sticker, pos.x, pos.y);
+      }
+    }
+
+    function restoreSticker(sticker, animate = true) {
+      const pos = stickerPositions.get(sticker);
+      if (animate && !reducedMotion.matches && pos && (pos.x || pos.y)) {
+        sticker.setAttribute('data-sticker-returning', '');
+        window.setTimeout(() => sticker.removeAttribute('data-sticker-returning'), 430);
+      }
+      sticker.style.setProperty('--drag-x', '0px');
+      sticker.style.setProperty('--drag-y', '0px');
+      sticker.style.removeProperty('--drag-layer');
+      stickerPositions.set(sticker, { x: 0, y: 0 });
+    }
+
+    function finishStickerDrag(event) {
+      if (!stickerDrag || (event && stickerDrag.pointerId !== event.pointerId)) return;
+      const { sticker, pointerId } = stickerDrag;
+      stickerDrag = undefined;
+      sticker.removeAttribute('data-dragging');
+      if (sticker.hasPointerCapture(pointerId)) sticker.releasePointerCapture(pointerId);
+    }
+
+    function resetAboutStickers() {
+      finishStickerDrag();
+      for (const sticker of stickers) restoreSticker(sticker, true);
+      stickerLayer = 3;
+    }
+
+    for (const sticker of stickers) {
+      stickerPositions.set(sticker, { x: 0, y: 0 });
+      sticker.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0 || stickerDrag) return;
+        sticker.removeAttribute('data-sticker-returning');
+        const pos = stickerPositions.get(sticker) ?? { x: 0, y: 0 };
+        stickerDrag = {
+          sticker, pointerId: event.pointerId, startX: pos.x, startY: pos.y,
+          clientX: event.clientX, clientY: event.clientY, moved: false,
+        };
+        sticker.setPointerCapture(event.pointerId);
+      });
+      sticker.addEventListener('dragstart', (event) => event.preventDefault());
+      sticker.addEventListener('lostpointercapture', finishStickerDrag);
+      sticker.addEventListener('dblclick', () => {
+        const pos = stickerPositions.get(sticker);
+        if (pos && (pos.x || pos.y)) {
+          restoreSticker(sticker, true);
+          if (status) status.textContent = ui.itemReturned;
+        }
+      });
+      sticker.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          finishStickerDrag();
+          restoreSticker(sticker, true);
+          if (status) status.textContent = ui.itemReturned;
+          return;
+        }
+        const dir = stickerDirections[event.key];
+        if (!dir) return;
+        event.preventDefault();
+        sticker.style.setProperty('--drag-layer', String(++stickerLayer));
+        const step = event.shiftKey ? 36 : 12;
+        const pos = stickerPositions.get(sticker) ?? { x: 0, y: 0 };
+        moveSticker(sticker, pos.x + step * dir[0], pos.y + step * dir[1]);
+      });
+    }
+
+    if (stickers.length) {
+      about.addEventListener('pointermove', (event) => {
+        if (!stickerDrag || stickerDrag.pointerId !== event.pointerId) return;
+        const dx = event.clientX - stickerDrag.clientX;
+        const dy = event.clientY - stickerDrag.clientY;
+        if (!stickerDrag.moved && Math.hypot(dx, dy) < 4) return;
+        if (!stickerDrag.moved) {
+          stickerDrag.moved = true;
+          stickerDrag.sticker.style.setProperty('--drag-layer', String(++stickerLayer));
+          stickerDrag.sticker.setAttribute('data-dragging', '');
+        }
+        moveSticker(stickerDrag.sticker, stickerDrag.startX + dx, stickerDrag.startY + dy);
+      });
+      about.addEventListener('pointerup', finishStickerDrag);
+      about.addEventListener('pointercancel', finishStickerDrag);
+      window.addEventListener('blur', () => finishStickerDrag());
+      reset?.addEventListener('click', resetAboutStickers);
+    }
     const smooth = {
       deskDrift: 0,
       deskRetreat: 0,
@@ -516,6 +732,7 @@
     }
 
     function measurePencil(aboutBounds, deskBounds) {
+      positionAboutStickers();
       const origin = scene.getBoundingClientRect();
       const slot = pencilSlot.getBoundingClientRect();
       // The drawing starts at the tip of the link's resting illustration.
@@ -565,6 +782,11 @@
         row.style.setProperty('--about-ink', easeBetween(start, start + .087, progress));
       });
       aboutNote.style.setProperty('--about-highlight', easeBetween(.90, 1, progress));
+      const pen = easeBetween(.66, .98, progress);
+      for (const sticker of stickers) {
+        sticker.style.setProperty('--about-pen', pen.toFixed(4));
+        sticker.toggleAttribute('data-sticker-hidden', pen < .25);
+      }
     }
 
     function applyScrollVisuals() {
@@ -650,6 +872,7 @@
 
     function queueLayoutCheck() {
       pencil = undefined;
+      positionAboutStickers();
       queueEntryCheck(true);
     }
 
@@ -665,6 +888,7 @@
       scene.toggleAttribute('data-desk-motion', !reducedMotion.matches);
       if (!reducedMotion.matches) {
         for (const exhibit of exhibits) exhibit.dataset.entryMotion = 'waiting';
+        positionAboutStickers();
         pencil = undefined;
         queueEntryCheck(true);
         return;
@@ -673,6 +897,11 @@
       entryFrame = 0;
       lastStepTime = 0;
       for (const exhibit of exhibits) delete exhibit.dataset.entryMotion;
+      for (const sticker of stickers) {
+        sticker.style.removeProperty('--about-pen');
+        sticker.removeAttribute('data-sticker-hidden');
+      }
+      positionAboutStickers();
     }
     reducedMotion.addEventListener('change', syncMotionPreference);
     syncMotionPreference();
@@ -681,7 +910,7 @@
   function webAddress(value, allowRelative = false) {
     if (typeof value !== 'string' || !value.trim()) return null;
     try {
-      const url = allowRelative ? new URL(value, document.baseURI) : new URL(value);
+      const url = allowRelative ? new URL(value, rootBase) : new URL(value);
       if (url.protocol === 'http:' || url.protocol === 'https:') return url;
       if (allowRelative && url.protocol === 'file:' && document.location.protocol === 'file:') return url;
     } catch {
@@ -690,7 +919,7 @@
     return null;
   }
 
-  function linkAvailable(element, href, external = false) {
+  function linkAvailable(element, href, external = false, isIdentityLink = false) {
     let link = element;
     if (element.tagName !== 'A') {
       link = document.createElement('a');
@@ -702,7 +931,11 @@
     link.hidden = false;
     if (external) {
       link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+      rel.add('noopener');
+      rel.add('noreferrer');
+      if (isIdentityLink) rel.add('me');
+      link.rel = [...rel].join(' ');
     }
   }
 
@@ -796,7 +1029,7 @@
 
     toggle.addEventListener('click', () => {
       const paused = ticker.toggleAttribute('data-paused');
-      toggle.setAttribute('aria-label', paused ? '继续滚动消息' : '暂停滚动消息');
+      toggle.setAttribute('aria-label', paused ? ui.tickerPlay : ui.tickerPause);
     });
     viewport.addEventListener('mousedown', (event) => {
       if (event.target.closest('[data-ticker-copy]')) event.preventDefault();
@@ -842,7 +1075,7 @@
     }
     if (item.contribution) {
       const contribution = document.createElement('p');
-      contribution.textContent = `我的工作：${item.contribution}`;
+      contribution.textContent = ui.myRole(item.contribution);
       copy.append(contribution);
     }
 
@@ -850,7 +1083,7 @@
     if (url) {
       const link = document.createElement('a');
       link.className = 'project-launch';
-      link.textContent = item.linkLabel || '体验项目';
+      link.textContent = item.linkLabel || ui.openProject;
       link.setAttribute('aria-label', `${link.textContent}：${item.title}`);
       linkAvailable(link, url.href, url.origin !== window.location.origin);
       copy.append(link);
@@ -899,7 +1132,7 @@
     const projectCount = document.querySelector('[data-project-count]');
     if (projectCount) {
       if (projects.length) {
-        projectCount.textContent = `${projects.length} 个项目`;
+        projectCount.textContent = ui.projectCount(projects.length);
         projectCount.hidden = false;
       } else {
         projectCount.hidden = true;
@@ -925,7 +1158,7 @@
         owner.toggleAttribute('data-collapsed', collapsed);
         ownerBody.inert = collapsed;
         ownerToggle.setAttribute('aria-expanded', String(!collapsed));
-        ownerToggle.setAttribute('aria-label', collapsed ? '展开开发便签' : '收起开发便签');
+        ownerToggle.setAttribute('aria-label', collapsed ? ui.expandDevNote : ui.collapseDevNote);
       };
 
       ownerToggle.hidden = false;
@@ -979,7 +1212,7 @@
       item.dataset.color = color;
       item.dataset.dateSide = 'right';
 
-      const { paper, grip } = makePaperAndGrip(color, `移动便签：${project.title}`);
+      const { paper, grip } = makePaperAndGrip(color, ui.moveNote(project.title));
       const link = document.createElement('a');
       link.className = 'project-wall-link';
       link.href = projectAddress(project);
@@ -1009,7 +1242,7 @@
       }
       const actionSticker = document.createElement('span');
       actionSticker.className = 'guestbook-date guestbook-date-sticker';
-      actionSticker.textContent = '查看项目';
+      actionSticker.textContent = ui.viewProject;
       footer.append(actionSticker);
       link.append(footer);
 
@@ -1200,10 +1433,10 @@
       const projectId = new URLSearchParams(location.search).get('id');
       const project = projects.find(({ id }) => id === projectId);
       if (project) {
-        document.title = `${project.title}｜徐塔迪`;
+        document.title = ui.projectTitleSuffix(project.title);
         projectDetail.replaceChildren(renderProject(project));
       } else {
-        projectDetail.querySelector('h1').textContent = '项目未找到';
+        projectDetail.querySelector('h1').textContent = ui.projectNotFound;
       }
     }
   }
@@ -1231,7 +1464,7 @@
 
   function connectSocial(entry, platform) {
     if (platform.url) {
-      linkAvailable(entry, platform.url.href, true);
+      linkAvailable(entry, platform.url.href, true, true);
     } else if (platform.qrImage) {
       const trigger = document.createElement('button');
       for (const attribute of entry.attributes) trigger.setAttribute(attribute.name, attribute.value);
@@ -1243,8 +1476,8 @@
       trigger.addEventListener('click', () => {
         qrOpener = trigger;
         qrTitle.textContent = platform.name;
-        qrHelp.textContent = `打开${platform.app}扫一扫。用手机浏览时，可以先保存二维码，再从相册扫码。`;
-        qrImage.alt = `${platform.name}关注二维码`;
+        qrHelp.textContent = ui.qrHelp(platform.app);
+        qrImage.alt = ui.qrAlt(platform.name);
         qrImage.src = platform.qrImage.href;
         qrDownload.href = platform.qrImage.href;
         qrDialog.showModal();
@@ -1315,13 +1548,13 @@
     handle.textContent = adminHandle;
     handle.parentElement.hidden = !adminHandle;
     if (emailHref) {
-      const subject = encodeURIComponent('网站入群申请');
-      const message = encodeURIComponent('你好，我想加入网站的微信群。谢谢！');
+      const subject = encodeURIComponent(ui.wechatSubject);
+      const message = encodeURIComponent(ui.wechatBody);
       emailLink.href = `${emailHref}?subject=${subject}&body=${message}`;
       requestAddress.textContent = email;
       requestAddress.hidden = false;
     } else {
-      statusText.textContent = '入群邀请暂未开放。';
+      statusText.textContent = ui.wechatUnavailable;
     }
 
     function render(preferAdmin = false) {
@@ -1332,7 +1565,7 @@
       const showAdmin = mode === 'admin';
       const code = showGroup ? group : showAdmin && canScanAdmin() ? admin : null;
       const help = showGroup ? groupHelp : showAdmin ? adminHelp : status;
-      const heading = showAdmin ? '联系小助理' : '加入微信群';
+      const heading = showAdmin ? ui.wechatAdminHeading : ui.wechatGroupHeading;
       if (title.textContent !== heading) title.textContent = heading;
       scanHelp.hidden = !(showGroup && adminReady);
       dialog.setAttribute('aria-describedby', scanHelp.hidden ? help.id : `${help.id} ${scanHelp.id}`);
@@ -1344,7 +1577,7 @@
       figure.dataset.code = mode;
       download.parentElement.hidden = !code;
       if (code) {
-        image.alt = showGroup ? '微信群二维码' : '微信小助理二维码';
+        image.alt = showGroup ? ui.wechatGroupQrAlt : ui.wechatAdminQrAlt;
         if (image.getAttribute('src') !== code.href) image.src = code.href;
         download.href = code.href;
       } else {
@@ -1404,11 +1637,9 @@
 
   const contactStatus = document.querySelector('#contact-status');
   if (contactStatus && (emailAvailable || socialCount)) {
-    const pending = [];
-    if (socialCount < socialPlatforms.length) pending.push('部分社媒入口');
-    if (!emailAvailable) pending.push('邮箱');
-    contactStatus.hidden = !pending.length;
-    contactStatus.textContent = pending.length ? `${pending.join('与')}待补充。` : '';
+    const statusMessage = ui.contactPending(socialCount < socialPlatforms.length, !emailAvailable);
+    contactStatus.hidden = !statusMessage;
+    contactStatus.textContent = statusMessage;
   }
 
   const dialog = document.querySelector('#work-dialog');
@@ -1434,7 +1665,7 @@
         if (stat.date) {
           const time = document.createElement('time');
           time.dateTime = stat.date;
-          time.textContent = `记录于 ${stat.date}`;
+          time.textContent = ui.recordedAt(stat.date);
           value.append(time);
         }
         row.append(label, value);
@@ -1444,21 +1675,69 @@
       return list.childElementCount ? [list] : [];
     }
 
-    function renderSocial(platform) {
-      const entry = document.createElement('article');
+    function renderMediaCategory(category) {
+      const hasLink = Boolean(category?.url);
+      const card = document.createElement(hasLink ? 'a' : 'div');
+      card.className = hasLink ? 'media-category-card' : 'media-category-card media-category-card--pending';
+      if (hasLink) card.href = webAddress(category.url, true)?.href || category.url;
+
       const title = document.createElement('h3');
-      const label = document.createElement('span');
-      label.dataset.social = platform.key;
-      label.textContent = platform.name;
-      title.append(label);
-      connectSocial(label, platform);
-      const stats = (content.socialStats?.[platform.key] ?? []).filter((stat) => stat?.date);
-      entry.append(title, ...renderStats(stats));
-      return entry;
+      title.className = 'media-category-title';
+      title.textContent = category.title;
+
+      const summary = document.createElement('p');
+      summary.className = 'media-category-summary';
+      summary.textContent = category.summary ?? '';
+
+      if (hasLink) {
+        const labelText = category.actionLabel || ui.viewNow;
+        const btn = document.createElement('span');
+        btn.className = 'media-category-icon-btn';
+        btn.setAttribute('data-label', labelText);
+        btn.setAttribute('aria-hidden', 'true');
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.1');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        for (const d of [
+          'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20',
+          'M8 7h8M8 11h6',
+        ]) {
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', d);
+          svg.append(path);
+        }
+        btn.append(svg);
+
+        const sr = document.createElement('span');
+        sr.className = 'sr-only';
+        sr.textContent = labelText;
+
+        card.append(title, summary, btn, sr);
+      } else {
+        const action = document.createElement('span');
+        action.className = 'media-category-action';
+        action.textContent = category.actionLabel || ui.comingSoon;
+        card.append(title, summary, action);
+      }
+      return card;
     }
 
     const renderResults = {
-      media: () => socialPlatforms.map(renderSocial),
+      media: (work) => {
+        const list = document.createElement('div');
+        list.className = 'media-categories';
+        for (const category of (work.categories ?? [])) {
+          if (!category?.title) continue;
+          list.append(renderMediaCategory(category));
+        }
+        return list.childElementCount ? [list] : [];
+      },
       writing: (work) => renderStats(work.stats),
     };
 
@@ -1477,7 +1756,7 @@
         dialogItems.replaceChildren(...entries);
       } else {
         const empty = document.createElement('p');
-        empty.textContent = kind === 'writing' ? '可公开的小说创作记录正在整理。' : '自媒体资料正在整理。';
+        empty.textContent = kind === 'writing' ? ui.writingEmpty : ui.mediaEmpty;
         dialogItems.replaceChildren(empty);
       }
       if (!dialog.open) dialog.showModal();
