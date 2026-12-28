@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://xutadi.github.io/personal-site/posts/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/" />
@@ -101,7 +101,7 @@
   </url>
   <url>
     <loc>https://xutadi.github.io/personal-site/en/posts/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/" />
@@ -133,5 +133,37 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/nsa-encryption-openai-anthropic.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html" />
+  </url>
+  <url>
+    <loc>https://xutadi.github.io/personal-site/posts/google-70-ai-tips-8-practical-picks.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/google-70-ai-tips-8-practical-picks.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/google-70-ai-tips-8-practical-picks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/google-70-ai-tips-8-practical-picks.html" />
+  </url>
+  <url>
+    <loc>https://xutadi.github.io/personal-site/posts/death-of-academic-gatekeepers-ai-paper-audits.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/death-of-academic-gatekeepers-ai-paper-audits.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/death-of-academic-gatekeepers-ai-paper-audits.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/death-of-academic-gatekeepers-ai-paper-audits.html" />
+  </url>
+  <url>
+    <loc>https://xutadi.github.io/personal-site/en/posts/google-70-ai-tips-8-practical-picks.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/google-70-ai-tips-8-practical-picks.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/google-70-ai-tips-8-practical-picks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/google-70-ai-tips-8-practical-picks.html" />
+  </url>
+  <url>
+    <loc>https://xutadi.github.io/personal-site/en/posts/death-of-academic-gatekeepers-ai-paper-audits.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xutadi.github.io/personal-site/en/posts/death-of-academic-gatekeepers-ai-paper-audits.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xutadi.github.io/personal-site/posts/death-of-academic-gatekeepers-ai-paper-audits.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xutadi.github.io/personal-site/posts/death-of-academic-gatekeepers-ai-paper-audits.html" />
   </url>
 </urlset>

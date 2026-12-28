@@ -16,6 +16,8 @@ Tadi writes about AI in practice, vibe coding, accessible technology, independen
 ## Published articles in English
 
 - [English article archive](https://xutadi.github.io/personal-site/en/posts/): Long-form essays in English.
+- [The Death of Academic Gatekeepers: Students Finally Have Leverage in the AI Era](https://xutadi.github.io/personal-site/en/posts/death-of-academic-gatekeepers-ai-paper-audits.html): A student joked about running AI audits on professors’ papers over a low grade. The same week, a Nobel laureate apologized, MIT’s president faced a viral audit, and checks that once took five years shrank to seven minutes.
+- [Google Quietly Dropped 70 AI Tips. I Cut 62 and Kept the 8 Worth Copying](https://xutadi.github.io/personal-site/en/posts/google-70-ai-tips-8-practical-picks.html): Google released 70 year-end AI tips. I cut the filler and kept 8 platform-agnostic workflows: batch spreadsheets, shortcut prompts, interactive quizzes, targeted image edits, scam checks, and hidden subscription audits.
 - [Gemini Audited Claude’s Code, Exposing Anthropic’s Arrogance and Greed](https://xutadi.github.io/personal-site/en/posts/gemini-claude-anthropic-morality.html): Developers used Gemini to audit Claude’s code and found hidden research limits. Add Anthropic’s bans, copyright settlement, and lobbying, and its moral halo looks thin.
 - [Google’s Account-Ban Backlash: Even the Digital World Isn’t Equal](https://xutadi.github.io/personal-site/en/posts/google-account-ban-controversy.html): One developer won his Google account back after a viral post reached Sundar Pichai. Everyone else faces automated bans, capped appeals, and no human in sight.
 - [MiniMax M4 Was Already Working for the Company Before It Even Launched](https://xutadi.github.io/personal-site/en/posts/minimax-m4-working-before-launch.html): Before MiniMax even launched M4, it put the model to work for 50 days—coding its own promo, building a browser from scratch, and helping train its successor.
@@ -23,6 +25,8 @@ Tadi writes about AI in practice, vibe coding, accessible technology, independen
 
 ## Published articles in Chinese
 
+- [学阀之死：AI时代的学生终于有对抗的招了](https://xutadi.github.io/personal-site/posts/death-of-academic-gatekeepers-ai-paper-audits.html): How AI-assisted paper audits shook elite academia and shifted verification power to students.
+- [谷歌偷偷放出 70 条 AI 技巧，我删掉 62 条水货，只留这 8 招能直接抄](https://xutadi.github.io/personal-site/posts/google-70-ai-tips-8-practical-picks.html): Eight platform-agnostic AI workflows distilled from Google’s 70 year-end tips.
 - [美国国安局 NSA 藏了11年的加密秘密，被两家AI 巨头一脚踢爆了](https://xutadi.github.io/personal-site/posts/nsa-encryption-openai-anthropic.html): Two AI companies uncover an NSA encryption secret kept for eleven years.
 - [MiniMax M4 还没正式出道，就已经开始给公司打工了](https://xutadi.github.io/personal-site/posts/minimax-m4-working-before-launch.html): MiniMax M4 starts working for its company before its official debut.
 - [谷歌封号惹众怒：数字世界也无法人人平等](https://xutadi.github.io/personal-site/posts/google-account-ban-controversy.html): Google account bans spark outrage and raise questions about equality online.
